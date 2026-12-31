@@ -79,7 +79,7 @@ A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`
 
 ## Etapa 1: Banco, login e permissões
 
-- [ ] 1.0 Remover o que era provisório: página `/diagnostico`, `src/proxy.ts` atual e, em uma migração nova, a função `diagnostico` do banco.
+- [x] 1.0 Remover o que era provisório: página `/diagnostico`, `src/proxy.ts` atual e, em uma migração nova, a função `diagnostico` do banco.
 - [ ] 1.1 Migrações de tabelas, restrições, índices e valores em centavos (inteiros).
 - [ ] 1.2 RLS em todas as tabelas; `contatos` e `contatos_devolucao` legíveis só pelo admin.
 - [ ] 1.3 Login por usuário e senha (e-mail interno gerado a partir do usuário), cadastro público desligado, script para criar o primeiro admin.

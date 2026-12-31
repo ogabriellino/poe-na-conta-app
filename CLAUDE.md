@@ -7,10 +7,8 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Situação atual (31/12/2026)
 
 - **Etapa 0 concluída** e no `master` (PR 1).
-- **Próximo passo: Etapa 1** (banco, login e permissões), a partir da tarefa 1.0 do `plano.md`, no branch `etapa-1-banco-e-login`. Nenhuma tarefa dela começou.
+- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefa 1.0 concluída; a próxima é a 1.1 do `plano.md`.
 - O app ainda não tem telas: a página inicial é provisória. Não há tabelas no banco.
-
-**Provisório, a remover na Etapa 1:** a página `/diagnostico`, o `src/proxy.ts` atual e a função `diagnostico` do banco (com uma migração nova; as já aplicadas não se editam).
 
 **Pendente do usuário:**
 
@@ -21,7 +19,7 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Serviços
 
 - **GitHub:** repositório privado `ogabriellino/poe-na-conta-app`. O Actions roda lint, formatação, tipos, testes unitários e build nos PRs e no `master`; enviar um branch sem PR não roda nada. O `gh` não está instalado: abra e edite PRs pelo navegador do app.
-- **Supabase:** só existe o de desenvolvimento, `poe-na-conta-app-dev`, em `us-east-1`, já ligado à CLI. Tem duas migrações aplicadas: a extensão `unaccent` e a função provisória. O **cadastro público ainda está ligado** e deve ser desligado na Etapa 1.
+- **Supabase:** só existe o de desenvolvimento, `poe-na-conta-app-dev`, em `us-east-1`, já ligado à CLI. Tem três migrações aplicadas: a extensão `unaccent`, a função provisória `diagnostico` e a remoção dela. Migração aplicada não se edita: cria-se outra. O **cadastro público ainda está ligado** e deve ser desligado na Etapa 1.
 - **Netlify:** site `poe-na-conta-app-dev`, plano gratuito, ligado ao GitHub. Tinha 285 créditos em 31/12/2026; o ciclo vai até 28/01/2027.
   - Cada PR gera uma prévia em `https://deploy-preview-<PR>--poe-na-conta-app-dev.netlify.app`. Ela é privada e pede login da Netlify. Tem só as duas variáveis públicas do Supabase; se a Etapa 1 precisar da chave secreta na prévia, pergunte antes de colocá-la.
   - O `netlify.toml` cancela as publicações em produção até a Etapa 7. O merge do PR 1 confirmou que a trava funciona e não gasta créditos.
