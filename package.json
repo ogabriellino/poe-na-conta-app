@@ -16,12 +16,17 @@
     "test": "vitest run",
     "test:e2e": "playwright test",
     "db:push": "supabase db push --remote",
+    "admin:criar": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --env-file=.env.local scripts/criar-admin.mjs",
     "db:tipos": "supabase gen types --remote --lang typescript --schema public > src/lib/supabase/tipos.ts"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
+    "@supabase/supabase-js": "^2.121.0",
     "next": "16.5.3",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "server-only": "^0.0.1",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@netlify/plugin-nextjs": "5.16.14",

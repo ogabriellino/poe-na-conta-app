@@ -7,11 +7,12 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Situação atual (31/12/2026)
 
 - **Etapa 0 concluída** e no `master` (PR 1).
-- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 a 1.2 concluídas; a próxima é a 1.3 do `plano.md`.
-- O app ainda não tem telas: a página inicial é provisória. As 18 tabelas existem, vazias, com RLS só de leitura: ninguém grava direto. Cada gravação virá por uma função do banco.
+- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 a 1.3 concluídas; a próxima é a 1.4 do `plano.md`.
+- O login funciona em `/entrar`, ainda sem o visual definitivo (1.5). A página inicial é provisória, e o `src/proxy.ts` só renova a sessão, sem proteger rotas (1.4). As 18 tabelas existem, vazias, com RLS só de leitura: ninguém grava direto. Cada gravação virá por uma função do banco.
 
 **Pendente do usuário:**
 
+- Etapa 1: criar o primeiro admin no banco de desenvolvimento, com `npm run admin:criar`, e entrar no app. O login ainda não foi testado com uma conta real.
 - Etapa 1, só para o rodapé do login: `JA.png` e `Maranata.png` servem, ou há um original do "MRNT"?
 - Etapa 3, até 15/01: chave Pix, recebedor, cidade e banco, digitados no app.
 - Etapa 7, até 22/01: cardápio com preços e planilha de participantes.
@@ -19,7 +20,7 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Serviços
 
 - **GitHub:** repositório privado `ogabriellino/poe-na-conta-app`. O Actions roda lint, formatação, tipos, testes unitários e build nos PRs e no `master`; enviar um branch sem PR não roda nada. O `gh` não está instalado: abra e edite PRs pelo navegador do app.
-- **Supabase:** só existe o de desenvolvimento, `poe-na-conta-app-dev`, em `us-east-1`, já ligado à CLI. Migração aplicada não se edita: cria-se outra. Tabelas novas não ganham permissão na API: além da política de RLS, precisam de `GRANT` explícito, inclusive para a chave secreta, que hoje só acessa `perfis`. As funções de apoio do RLS ficam no esquema `privado`, fora da API. O **cadastro público ainda está ligado** e deve ser desligado na Etapa 1.
+- **Supabase:** só existe o de desenvolvimento, `poe-na-conta-app-dev`, em `us-east-1`, já ligado à CLI. Migração aplicada não se edita: cria-se outra. Tabelas novas não ganham permissão na API: além da política de RLS, precisam de `GRANT` explícito, inclusive para a chave secreta, que hoje só acessa `perfis`. As funções de apoio do RLS ficam no esquema `privado`, fora da API. O cadastro público está desligado; repita isso no banco de produção. Não rode `supabase config push` com o `config.jsonc` do projeto sem ver o `config diff`: ele difere do Supabase em outros pontos.
 - **Netlify:** site `poe-na-conta-app-dev`, plano gratuito, ligado ao GitHub. Tinha 285 créditos em 31/12/2026; o ciclo vai até 28/01/2027.
   - Cada PR gera uma prévia em `https://deploy-preview-<PR>--poe-na-conta-app-dev.netlify.app`. Ela é privada e pede login da Netlify. Tem só as duas variáveis públicas do Supabase; se a Etapa 1 precisar da chave secreta na prévia, pergunte antes de colocá-la.
   - O `netlify.toml` cancela as publicações em produção até a Etapa 7. O merge do PR 1 confirmou que a trava funciona e não gasta créditos.
@@ -40,6 +41,8 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Comandos
 
 `npm run dev`, `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, `npm run build` e `npm run test:e2e` (testa a versão compilada, então rode o build antes).
+
+`npm run admin:criar` cria o primeiro admin e pede a senha no terminal; quem roda é o usuário. O e-mail interno de cada conta é `<usuario>@poe-na-conta.internal`.
 
 Banco: `npm run db:push` aplica as migrações no projeto ligado e `npm run db:tipos` gera `src/lib/supabase/tipos.ts`; não edite esse arquivo à mão. Antes de aplicar, rode `npm run db:push -- --dry-run` e confira se o destino é `poe-na-conta-app-dev`: a CLI o rotula como "production", embora seja o de desenvolvimento. Os dois comandos precisam de `--remote`, já incluído; sem ele, a CLI procura um banco local no Docker.
 

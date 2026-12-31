@@ -82,7 +82,7 @@ A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`
 - [x] 1.0 Remover o que era provisório: página `/diagnostico`, `src/proxy.ts` atual e, em uma migração nova, a função `diagnostico` do banco.
 - [x] 1.1 Migrações de tabelas, restrições, índices e valores em centavos (inteiros).
 - [x] 1.2 RLS em todas as tabelas; `contatos` e `contatos_devolucao` legíveis só pelo admin.
-- [ ] 1.3 Login por usuário e senha (e-mail interno gerado a partir do usuário), cadastro público desligado, script para criar o primeiro admin.
+- [x] 1.3 Login por usuário e senha (e-mail interno gerado a partir do usuário), cadastro público desligado, script para criar o primeiro admin.
 - [ ] 1.4 Proteção de rotas por papel e layouts de vendedor e admin.
 - [ ] 1.5 Exportar a logo do quadro de Design para `public/` (símbolo, versão clara e ícones do app); tema com as variáveis de cor e as fontes; componentes base (botão, campo, campo de dinheiro, cartão, diálogo, gaveta, aviso) e estados de carregamento, vazio e erro.
 - [ ] 1.6 Tela de usuários: criar, desativar e redefinir senha.
