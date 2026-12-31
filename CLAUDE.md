@@ -10,13 +10,13 @@ Leia [spec.md](spec.md) antes de planejar ou programar. Ele é a fonte das regra
 - Há protótipos clicáveis do vendedor e do admin e a logo no quadro de Design (veja "Design e protótipos").
 - **Paleta definitiva: Reconectados**, escolhida pelo usuário em 30/12/2026.
 - **Plano de implementação aprovado** em 30/12/2026: 8 etapas (0 a 7), na ordem da seção 8 do spec, com um branch e um PR por etapa.
-- **Etapa 0 em andamento**, no branch `etapa-0-preparacao`. Feitas: 0.1 (spec), 0.2 (projeto Next.js e ferramentas), 0.3 (GitHub Actions, verificado no PR 1) e 0.4 (Supabase de desenvolvimento).
+- **Etapa 0 concluída** em 31/12/2026, no branch `etapa-0-preparacao` (PR 1). Próxima: Etapa 1, em um branch novo, depois do merge. Feitas: 0.1 (spec), 0.2 (projeto Next.js e ferramentas), 0.3 (GitHub Actions, verificado no PR 1) e 0.4 (Supabase de desenvolvimento).
 - 0.5 concluída: cada PR gera uma prévia em `https://deploy-preview-<PR>--poe-na-conta-app-dev.netlify.app`, com leitura do banco e `proxy.ts` funcionando. As variáveis públicas do Supabase valem só para prévias.
 - As prévias são privadas: pedem login da Netlify. Na Etapa 7, o site de produção precisa ser tornado público, ou os vendedores não entram.
 - O servidor da Netlify fica em `us-east-2`. A leitura do banco de desenvolvimento (`us-east-1`) levou 46 ms na mediana de 20 aberturas. Crie o banco de produção em `us-east-2`, ou em `us-east-1` se não houver; um banco em São Paulo ficaria longe do servidor.
 - O adaptador `@netlify/plugin-nextjs` está declarado no `netlify.toml`, com versão fixa. Sem ele, todas as páginas dão 404. No Windows, `netlify deploy` falha ao empacotar o `proxy.ts`: use as prévias do PR.
 - O `netlify.toml` cancela as publicações em produção até a Etapa 7. A página `/diagnostico`, o `src/proxy.ts` atual e a função `diagnostico` do banco são provisórios e saem na Etapa 1.
-- 0.6: o Resend entregou um e-mail com planilha anexa em 31/12/2026, com o remetente `onboarding@resend.dev`, sem domínio próprio. Falta o usuário confirmar que recebeu e abriu a planilha.
+- 0.6: o Resend entregou um e-mail com planilha anexa em 31/12/2026, com o remetente `onboarding@resend.dev`, sem domínio próprio. O usuário confirmou que recebeu e abriu a planilha.
 - O banco de desenvolvimento é o projeto `poe-na-conta-app-dev`, na região `us-east-1`. Só tem a extensão `unaccent`. O cadastro público ainda está ligado e deve ser desligado na Etapa 1.
 - As telas do app ainda não existem: a página inicial é provisória. Paleta, fontes e logo entram na Etapa 1.
 
