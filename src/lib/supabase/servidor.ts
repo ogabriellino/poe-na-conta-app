@@ -2,6 +2,7 @@ import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { ambienteSupabase, opcoesCookie } from "./ambiente";
+import { buscar } from "./buscar";
 import type { Database } from "./tipos";
 
 /** Cliente com a sessão de quem fez o pedido: o RLS vale sempre. */
@@ -12,6 +13,7 @@ export async function criarClienteServidor() {
   const { url, chave } = ambienteSupabase();
 
   return createServerClient<Database>(url, chave, {
+    global: { fetch: buscar },
     cookieOptions: opcoesCookie,
     cookies: {
       getAll: () => loja.getAll(),
