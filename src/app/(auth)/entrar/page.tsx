@@ -43,12 +43,12 @@ export default async function Entrar() {
             <Silhueta
               arquivo="/marca/ja.png"
               nome="JA"
-              className="h-14 w-[86.5px]"
+              className="h-11 w-[68px]"
             />
             <Silhueta
               arquivo="/marca/mrnt.png"
               nome="MRNT"
-              className="h-10 w-[122px]"
+              className="h-8 w-[97.6px]"
             />
           </div>
         </div>
