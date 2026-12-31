@@ -1,6 +1,6 @@
 # Põe na Conta
 
-App web para celular que controla as vendas da lanchonete de um retiro. As regras estão no [spec.md](spec.md).
+App web para celular que controla as vendas da lanchonete de um retiro. As regras estão no [spec.md](spec.md), e as etapas, no [plano.md](plano.md).
 
 ## Rodar no computador
 

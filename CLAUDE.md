@@ -2,23 +2,42 @@
 
 App web para celular que controla as vendas da lanchonete temporária de um retiro de jovens da igreja: vendas em dinheiro, Pix ou na conta, caixa por turno e cobrança dos devedores pelo WhatsApp.
 
-Leia [spec.md](spec.md) antes de planejar ou programar. Ele é a fonte das regras; este arquivo traz só o contexto. Se uma decisão mudar, atualize o `spec.md`.
+Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planejar ou programar. O `spec.md` é a fonte das regras, o `plano.md` traz as tarefas de cada etapa, e este arquivo, o contexto. Se uma decisão mudar, atualize o `spec.md`; ao terminar uma tarefa, marque-a no `plano.md`.
 
 ## Situação atual (31/12/2026)
 
-- A entrevista de requisitos terminou, e as propostas foram revisadas e aprovadas. As decisões estão no `spec.md`.
-- Há protótipos clicáveis do vendedor e do admin e a logo no quadro de Design (veja "Design e protótipos").
-- **Paleta definitiva: Reconectados**, escolhida pelo usuário em 30/12/2026.
-- **Plano de implementação aprovado** em 30/12/2026: 8 etapas (0 a 7), na ordem da seção 8 do spec, com um branch e um PR por etapa.
-- **Etapa 0 concluída** em 31/12/2026, no branch `etapa-0-preparacao` (PR 1). Próxima: Etapa 1, em um branch novo, depois do merge. Feitas: 0.1 (spec), 0.2 (projeto Next.js e ferramentas), 0.3 (GitHub Actions, verificado no PR 1) e 0.4 (Supabase de desenvolvimento).
-- 0.5 concluída: cada PR gera uma prévia em `https://deploy-preview-<PR>--poe-na-conta-app-dev.netlify.app`, com leitura do banco e `proxy.ts` funcionando. As variáveis públicas do Supabase valem só para prévias.
-- As prévias são privadas: pedem login da Netlify. Na Etapa 7, o site de produção precisa ser tornado público, ou os vendedores não entram.
-- O servidor da Netlify fica em `us-east-2`. A leitura do banco de desenvolvimento (`us-east-1`) levou 46 ms na mediana de 20 aberturas. Crie o banco de produção em `us-east-2`, ou em `us-east-1` se não houver; um banco em São Paulo ficaria longe do servidor.
-- O adaptador `@netlify/plugin-nextjs` está declarado no `netlify.toml`, com versão fixa. Sem ele, todas as páginas dão 404. No Windows, `netlify deploy` falha ao empacotar o `proxy.ts`: use as prévias do PR.
-- O `netlify.toml` cancela as publicações em produção até a Etapa 7. A página `/diagnostico`, o `src/proxy.ts` atual e a função `diagnostico` do banco são provisórios e saem na Etapa 1.
-- 0.6: o Resend entregou um e-mail com planilha anexa em 31/12/2026, com o remetente `onboarding@resend.dev`, sem domínio próprio. O usuário confirmou que recebeu e abriu a planilha.
-- O banco de desenvolvimento é o projeto `poe-na-conta-app-dev`, na região `us-east-1`. Só tem a extensão `unaccent`. O cadastro público ainda está ligado e deve ser desligado na Etapa 1.
-- As telas do app ainda não existem: a página inicial é provisória. Paleta, fontes e logo entram na Etapa 1.
+- **Etapa 0 concluída** e no `master` (PR 1).
+- **Próximo passo: Etapa 1** (banco, login e permissões), a partir da tarefa 1.0 do `plano.md`, no branch `etapa-1-banco-e-login`. Nenhuma tarefa dela começou.
+- O app ainda não tem telas: a página inicial é provisória. Não há tabelas no banco.
+
+**Provisório, a remover na Etapa 1:** a página `/diagnostico`, o `src/proxy.ts` atual e a função `diagnostico` do banco (com uma migração nova; as já aplicadas não se editam).
+
+**Pendente do usuário:**
+
+- Etapa 1, só para o rodapé do login: `JA.png` e `Maranata.png` servem, ou há um original do "MRNT"?
+- Etapa 3, até 15/01: chave Pix, recebedor, cidade e banco, digitados no app.
+- Etapa 7, até 22/01: cardápio com preços e planilha de participantes.
+
+## Serviços
+
+- **GitHub:** repositório privado `ogabriellino/poe-na-conta-app`. O Actions roda lint, formatação, tipos, testes unitários e build nos PRs e no `master`; enviar um branch sem PR não roda nada. O `gh` não está instalado: abra e edite PRs pelo navegador do app.
+- **Supabase:** só existe o de desenvolvimento, `poe-na-conta-app-dev`, em `us-east-1`, já ligado à CLI. Tem duas migrações aplicadas: a extensão `unaccent` e a função provisória. O **cadastro público ainda está ligado** e deve ser desligado na Etapa 1.
+- **Netlify:** site `poe-na-conta-app-dev`, plano gratuito, ligado ao GitHub. Tinha 285 créditos em 31/12/2026; o ciclo vai até 28/01/2027.
+  - Cada PR gera uma prévia em `https://deploy-preview-<PR>--poe-na-conta-app-dev.netlify.app`. Ela é privada e pede login da Netlify. Tem só as duas variáveis públicas do Supabase; se a Etapa 1 precisar da chave secreta na prévia, pergunte antes de colocá-la.
+  - O `netlify.toml` cancela as publicações em produção até a Etapa 7. O merge do PR 1 confirmou que a trava funciona e não gasta créditos.
+  - O adaptador `@netlify/plugin-nextjs` precisa continuar declarado no `netlify.toml`: sem ele, todas as páginas dão 404.
+  - `netlify deploy` falha no Windows ao empacotar o `proxy.ts`. Use as prévias do PR.
+  - O login da CLI da Netlify só vale no painel Terminal do app, não nos comandos que o Claude roda por fora dele.
+  - Na Etapa 7, o site precisa ser tornado público, ou os vendedores não entram.
+- **Região:** o servidor da Netlify fica em `us-east-2`. A leitura do banco levou 46 ms na mediana. Crie o banco de produção em `us-east-2`, não em São Paulo.
+- **Resend:** entregou um e-mail com planilha anexa, com o remetente `onboarding@resend.dev`. Sem domínio próprio, só envia ao e-mail do dono da conta.
+- **Chaves:** ficam no `.env.local`, já preenchido e fora do Git. O modelo é o `.env.example`. Não mostre os valores.
+
+## Como trabalhar
+
+- Um branch e um PR por etapa, com commits pequenos em português.
+- O usuário avança um passo por vez. Faça o que foi pedido, mostre o resultado e pare.
+- Peça autorização antes de enviar commits, fazer merge, gastar créditos ou mandar e-mails.
 
 ## Comandos
 
@@ -69,7 +88,7 @@ Quadro de Design, privado do usuário: https://claude.ai/artifact/CAPNzuMrTYtybD
 - A pedido do usuário: fundo do login em creme (`#FFF6D9`) com bolinhas amarelas (`#FFCE00`); venda finalizada em amarelo com bolinhas em amarelo-escuro (`#E0A100`); selo "Turno 1 aberto" em amarelo-claro (`#FFF0B8`) com texto café. Não use azul nesses elementos.
 - Vermelho e verde indicam estados; não os use como decoração. Não use texto amarelo sobre fundo claro.
 - As cores do Reconectados são deste retiro, e o app atende vários eventos. Deixe as cores em variáveis, fáceis de trocar.
-- Os logotipos JA e MRNT aparecem em creme no rodapé do login do Reconectados, a pedido do usuário. Foram extraídos do `Avatar2.png`, em baixa resolução: para o app, use os originais. `JA.png` e `Maranata.png` já estão em `design-references/`, mas confirme com o usuário, pois o segundo traz "MARANATA" e o protótipo usa "MRNT". A marca "Reconectados" não foi usada; pergunte antes de incluí-la.
+- Os logotipos JA e MRNT aparecem em creme no rodapé do login do Reconectados, a pedido do usuário. Foram extraídos do `Avatar2.png`, em baixa resolução: para o app, use os originais. `JA.png` e `Maranata.png` já estão em `design-references/`, mas confirme com o usuário, pois o segundo traz "MARANATA" e o protótipo usa "MRNT", como nos avatares. A marca "Reconectados" não foi usada; pergunte antes de incluí-la.
 
 **Limites dos protótipos:**
 
