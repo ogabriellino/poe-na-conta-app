@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, Figtree } from "next/font/google";
 import { ProvedorAvisos } from "@/components/ui/aviso";
-import { corMarca } from "@/lib/cores";
+import { corFundo } from "@/lib/cores";
 import "./globals.css";
 
 const titulo = Bricolage_Grotesque({
@@ -17,7 +17,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: corMarca,
+  // Cada área troca pela cor do próprio topo.
+  themeColor: corFundo,
   viewportFit: "cover",
 };
 

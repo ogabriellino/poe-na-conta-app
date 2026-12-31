@@ -1,6 +1,6 @@
 import { globSync, readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { corMarca, corPrincipal } from "@/lib/cores";
+import { corEntrada, corFundo, corMarca, corPrincipal } from "@/lib/cores";
 
 const tema = readFileSync("src/app/tema.css", "utf8");
 const cor = (nome: string): string => {
@@ -25,6 +25,8 @@ describe("cores", () => {
   it("as cores fora do CSS são as do tema", () => {
     expect(corMarca).toBe(cor("marca"));
     expect(corPrincipal).toBe(cor("principal"));
+    expect(corEntrada).toBe(cor("entrada"));
+    expect(corFundo).toBe(cor("fundo"));
   });
 
   it("nenhum componente usa cor solta", () => {

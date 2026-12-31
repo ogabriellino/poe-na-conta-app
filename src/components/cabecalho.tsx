@@ -1,9 +1,21 @@
 import { CircleUserRound } from "lucide-react";
 import Link from "next/link";
 
+/** Espaço do cabeçalho enquanto a tela carrega ou quando ela falha. */
+export function CabecalhoVazio() {
+  return (
+    <div
+      aria-hidden
+      className="bg-marca pt-[max(1.125rem,env(safe-area-inset-top))] pb-4"
+    >
+      <div className="h-11" />
+    </div>
+  );
+}
+
 export function Cabecalho({ titulo }: { titulo: string }) {
   return (
-    <header className="flex items-center justify-between gap-3 bg-marca px-4 pt-[max(1.125rem,env(safe-area-inset-top))] pb-4 text-sobre-marca">
+    <header className="sticky top-0 z-10 flex items-center justify-between gap-3 bg-marca px-4 pt-[max(1.125rem,env(safe-area-inset-top))] pb-4 text-sobre-marca">
       <h1 className="font-titulo text-[26px] leading-tight font-bold">
         {titulo}
       </h1>

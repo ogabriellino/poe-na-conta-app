@@ -38,12 +38,32 @@
 }
 
 @layer base {
+  html {
+    /* Sem o efeito elástico, que mostraria o fundo além das bordas. */
+    overscroll-behavior: none;
+  }
+
   body {
     background: var(--cor-fundo);
     color: var(--cor-texto);
     line-height: 1.35;
     /* Algarismos com a mesma largura, para os valores alinharem. */
     font-variant-numeric: tabular-nums;
+  }
+
+  /*
+   * O celular pinta a barra de baixo, e o iPhone também a de cima, com o fundo
+   * da página: aqui ele tem a cor de baixo da tela. A de cima vem da `FaixaTopo`
+   * e do `themeColor`.
+   */
+  @media (width < 40rem) {
+    body:has([data-tela="area"]) {
+      background: var(--cor-superficie);
+    }
+
+    body:has([data-tela="entrada"]) {
+      background: var(--cor-marca);
+    }
   }
 
   button:not(:disabled) {
