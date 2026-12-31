@@ -7,25 +7,33 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Situação atual (31/12/2026)
 
 - **Etapa 0 concluída** e no `master` (PR 1).
-- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 a 1.7 concluídas; o PR 2 está aberto. Depois do merge, a próxima é a 2.1 do `plano.md`.
+- **Etapa 1 com o código pronto** (banco, login e permissões), no branch `etapa-1-banco-e-login`, PR 2. Tarefas 1.0 a 1.7 concluídas e verificações do PR verdes. Falta o merge.
 - O login funciona, e o primeiro admin já existe no banco de desenvolvimento. O visual definitivo está aplicado, mas, fora a de usuários, as telas de vendedor e admin ainda dizem "Em construção".
 - **Visual no código:** as cores ficam em `src/app/tema.css`, com nome pelo papel, e as cores padrão do Tailwind estão desligadas; um teste acusa cor solta e contraste baixo. Os componentes base estão em `src/components/ui/`: use-os antes de criar outros. O `CampoDinheiro` trabalha em centavos.
 - **Bordas do celular:** cada tela leva sua cor até a barra de status e a de gestos, com três peças: `themeColor` da área, `FaixaTopo` e o fundo do `body` em `globals.css`. Uma tela com outra cor nas bordas, como a de venda finalizada, precisa das três.
 - **Acesso às telas:** o `src/proxy.ts` renova a sessão e manda quem não tem login para `/entrar`. O papel é conferido em cada página, com `exigirUsuario` ou `exigirAdmin`, porque o layout não roda de novo ao trocar de tela; um teste unitário acusa a página que esquecer. O admin também usa a área do vendedor.
-- **Usuários:** a tela `/admin/usuarios`, aberta pelo perfil do admin, cria, desativa e redefine senha só de vendedores; o admin vem do script. Ela usa a chave secreta (`src/lib/supabase/admin.ts`), que ignora o RLS. Toda ação de servidor começa com `await exigirAdmin()` ou `await exigirUsuario()`; um teste unitário acusa a que esquecer.
+- **Usuários:** a tela `/admin/usuarios`, aberta pelo perfil do admin, cria, desativa e redefine senha só de vendedores; o admin vem do script. Ela usa a chave secreta (`src/lib/supabase/admin.ts`), que ignora o RLS. Toda ação de servidor começa com `await exigirAdmin()` ou `await exigirUsuario()`; um teste unitário acusa a que esquecer. Ainda não há como trocar a senha do admin; um comando de terminal foi oferecido ao usuário.
 - As 18 tabelas existem, com RLS só de leitura: ninguém grava direto. Cada gravação virá por uma função do banco.
+
+**Para retomar, nesta ordem:**
+
+1. Confira se o PR 2 já teve merge e se há commits locais por enviar (`git status -sb`, depois de `git fetch`).
+2. Pergunte ao usuário se as faixas brancas sumiram no iPhone 13 e no Galaxy S24 Plus. O ajuste está na prévia do PR 2, mas só dá para confirmar nos aparelhos. Se o branco embaixo ainda incomodar, a opção oferecida foi deixar a barra de abas marrom.
+3. Com a autorização dele, envie o que faltar e faça o merge do PR 2.
+4. Crie o branch da Etapa 2 a partir do `master` atualizado e comece pela tarefa 2.1 do `plano.md`.
 
 **Pendente do usuário:**
 
+- Testar a prévia do PR 2 nos dois celulares e autorizar o merge.
 - Etapa 3, até 15/01: chave Pix, recebedor, cidade e banco, digitados no app.
 - Etapa 7, até 22/01: cardápio com preços e planilha de participantes.
 
 ## Serviços
 
-- **GitHub:** repositório privado `ogabriellino/poe-na-conta-app`. O Actions roda lint, formatação, tipos, testes unitários e build nos PRs e no `master`; enviar um branch sem PR não roda nada. O `gh` não está instalado: abra e edite PRs pelo navegador do app.
+- **GitHub:** repositório privado `ogabriellino/poe-na-conta-app`. O Actions roda lint, formatação, tipos, testes unitários e build nos PRs e no `master`; enviar um branch sem PR não roda nada. O `gh` não está instalado: abra e edite PRs pelo navegador do app, onde o usuário já está conectado, e confira as verificações por lá. O build do Actions roda sem as variáveis do Supabase: para repetir isso aqui, deixe-as vazias no comando. Leia os cookies antes das variáveis, como em `servidor.ts`.
 - **Supabase:** só existe o de desenvolvimento, `poe-na-conta-app-dev`, em `us-east-1`, já ligado à CLI. Migração aplicada não se edita: cria-se outra. Tabelas novas não ganham permissão na API: além da política de RLS, precisam de `GRANT` explícito, inclusive para a chave secreta, que hoje só acessa `perfis`. As funções de apoio do RLS ficam no esquema `privado`, fora da API. O cadastro público está desligado; repita isso no banco de produção. Não rode `supabase config push` com o `config.jsonc` do projeto sem ver o `config diff`: ele difere do Supabase em outros pontos.
 - **Netlify:** site `poe-na-conta-app-dev`, plano gratuito, ligado ao GitHub. Tinha 285 créditos em 31/12/2026; o ciclo vai até 28/01/2027.
-  - Cada PR gera uma prévia em `https://deploy-preview-<PR>--poe-na-conta-app-dev.netlify.app`. Ela é privada e pede login da Netlify. Tem só as duas variáveis públicas do Supabase; se a Etapa 1 precisar da chave secreta na prévia, pergunte antes de colocá-la.
+  - Cada PR gera uma prévia em `https://deploy-preview-<PR>--poe-na-conta-app-dev.netlify.app`. Ela é privada e pede login da Netlify. Tem só as duas variáveis públicas do Supabase; sem a chave secreta, criar, desativar e redefinir senha dão erro nela. Pergunte antes de colocar a chave.
   - O `netlify.toml` cancela as publicações em produção até a Etapa 7. O merge do PR 1 confirmou que a trava funciona e não gasta créditos.
   - O adaptador `@netlify/plugin-nextjs` precisa continuar declarado no `netlify.toml`: sem ele, todas as páginas dão 404.
   - `netlify deploy` falha no Windows ao empacotar o `proxy.ts`. Use as prévias do PR.
@@ -45,7 +53,7 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 
 `npm run dev`, `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, `npm run build` e `npm run test:e2e` (testa a versão compilada, então rode o build antes).
 
-`npm run test:rls` testa as permissões no Supabase de desenvolvimento, com contas e dados fictícios que ele cria e apaga no fim, inclusive as sobras de uma execução interrompida. Leva cerca de 40 segundos, usa a CLI já conectada e não roda no Actions. Rode-o quando mudar tabela, política ou função do banco; tabela nova precisa entrar na lista do teste. Ele não roda se já houver um evento ativo.
+`npm run test:rls` testa as permissões no Supabase de desenvolvimento, com contas e dados fictícios que ele cria e apaga no fim, inclusive as sobras de uma execução interrompida. Leva cerca de 40 segundos, usa a CLI já conectada e não roda no Actions. Rode-o quando mudar tabela, política ou função do banco; tabela nova precisa entrar na lista do teste. Ele não roda se já houver um evento ativo: resolva isso na tarefa 2.1. Para testar uma tela com contas temporárias, use as funções de `tests/rls/banco.ts`.
 
 `npm run admin:criar` cria o primeiro admin e pede a senha no terminal; quem roda é o usuário. O e-mail interno de cada conta é `<usuario>@poe-na-conta.internal`.
 

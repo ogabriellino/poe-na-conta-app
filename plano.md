@@ -6,7 +6,7 @@ Este plano segue a ordem da seção 8 do `spec.md`, em 8 etapas. Cada etapa term
 
 ## Arquitetura
 
-- **App:** Next.js 16 (App Router), TypeScript estrito, Tailwind 4, shadcn/ui, Lucide, Zod, React Hook Form. Uso a versão do TypeScript que o `create-next-app` instalar.
+- **App:** Next.js 16 (App Router), TypeScript estrito, Tailwind 4, Radix UI, Lucide e Zod. Os componentes base são próprios, em `src/components/ui/`, e os formulários usam Server Actions com `useActionState`.
 - **Leitura:** Server Components, com a sessão do usuário (o RLS vale sempre).
 - **Escrita:** Server Action valida com Zod e chama uma função transacional do Postgres. Nenhuma tela grava direto em tabela financeira.
 - **Chave secreta do Supabase:** só em módulos `server-only`, para gerenciar usuários e gerar o backup. Usar as chaves novas (`sb_publishable_`/`sb_secret_`), pois as antigas serão descontinuadas no início de 2027.
@@ -20,7 +20,7 @@ src/features/<dominio>/  componentes, actions, queries e schemas de cada domíni
 src/lib/                 dinheiro, datas, telefone, pix, whatsapp, supabase
 src/components/ui/       componentes visuais sem regra de negócio
 netlify/functions/       backup-diario
-tests/unit, tests/db, tests/e2e
+tests/unit, tests/rls, tests/e2e
 ```
 
 ### Modelo de dados: diferenças em relação ao spec
@@ -88,11 +88,16 @@ A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`
 - [x] 1.6 Tela de usuários: criar, desativar e redefinir senha.
 - [x] 1.7 Testes de RLS com contas reais de vendedor, admin, usuário desativado e anônimo.
 
-**Pronto quando:** um vendedor, acessando o banco direto com a própria conta, não lê telefones nem grava em tabelas financeiras.
+**Pronto quando:** um vendedor, acessando o banco direto com a própria conta, não lê telefones nem grava em tabelas financeiras. Atendido: `npm run test:rls`.
+
+**Código concluído em 31/12/2026, no PR 2.** Faltam:
+
+- [ ] Teste do usuário na prévia, no iPhone 13 e no Galaxy S24 Plus, inclusive as cores nas bordas da tela.
+- [ ] Merge do PR 2, com a autorização do usuário.
 
 ## Etapa 2: Eventos, cardápio e participantes
 
-- [ ] 2.1 Eventos: criar, ativar, marcar como teste, copiar cardápio; faixa visível no evento de teste.
+- [ ] 2.1 Eventos: criar, ativar, marcar como teste, copiar cardápio; faixa visível no evento de teste. Ajustar o `test:rls`, que hoje não roda com um evento ativo.
 - [ ] 2.2 Cardápio: categorias com ícone e ordem; produtos com preço, esgotado e arquivado.
 - [ ] 2.3 Participantes, famílias e comandas: cadastro, edição, definir responsável e trocar comanda.
 - [ ] 2.4 Cadastro na hora pelo vendedor, com sugestão de nomes parecidos (sem diferenciar acentos).
