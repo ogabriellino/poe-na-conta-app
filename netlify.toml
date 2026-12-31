@@ -1,3 +1,6 @@
 [build]
   command = "npm run build"
   publish = ".next"
+  # Cada publicação em produção gasta 15 dos 300 créditos do mês. Até a Etapa 7,
+  # só as prévias são compiladas: saída 0 cancela, saída 1 compila.
+  ignore = "test \"$CONTEXT\" = production"

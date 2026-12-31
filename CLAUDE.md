@@ -11,6 +11,8 @@ Leia [spec.md](spec.md) antes de planejar ou programar. Ele é a fonte das regra
 - **Paleta definitiva: Reconectados**, escolhida pelo usuário em 30/12/2026.
 - **Plano de implementação aprovado** em 30/12/2026: 8 etapas (0 a 7), na ordem da seção 8 do spec, com um branch e um PR por etapa.
 - **Etapa 0 em andamento**, no branch `etapa-0-preparacao`. Feitas: 0.1 (spec), 0.2 (projeto Next.js e ferramentas), 0.3 (GitHub Actions, verificado no PR 1) e 0.4 (Supabase de desenvolvimento).
+- 0.5 em andamento: o site `poe-na-conta-app-dev` existe na Netlify, com as duas variáveis públicas do Supabase só para prévias. Falta ligá-lo ao GitHub. No Windows, `netlify deploy` falha ao empacotar o `proxy.ts` (duplica o `C:/` no caminho), então a compilação precisa ser nos servidores da Netlify.
+- O `netlify.toml` cancela as publicações em produção até a Etapa 7. A página `/diagnostico`, o `src/proxy.ts` atual e a função `diagnostico` do banco são provisórios e saem na Etapa 1.
 - Faltam 0.5 (prévia na Netlify) e 0.6 (e-mail com anexo pelo Resend).
 - O banco de desenvolvimento é o projeto `poe-na-conta-app-dev`, na região `us-east-1`. Só tem a extensão `unaccent`. O cadastro público ainda está ligado e deve ser desligado na Etapa 1.
 - As telas do app ainda não existem: a página inicial é provisória. Paleta, fontes e logo entram na Etapa 1.
