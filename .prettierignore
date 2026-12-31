@@ -6,3 +6,4 @@ playwright-report
 test-results
 design-references
 *.md
+src/lib/supabase/tipos.ts

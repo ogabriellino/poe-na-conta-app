@@ -12,6 +12,21 @@ cp .env.example .env.local   # preencha com as chaves de desenvolvimento
 npm run dev
 ```
 
+## Banco de dados
+
+Na primeira vez, entre na conta e ligue o projeto de **desenvolvimento**:
+
+```bash
+npx supabase login
+npx supabase link --project-ref <código do projeto>
+```
+
+| Comando | O que faz |
+|---|---|
+| `npm run db:push -- --dry-run` | Mostra as migrações que seriam aplicadas e em qual projeto |
+| `npm run db:push` | Aplica as migrações |
+| `npm run db:tipos` | Gera os tipos do banco |
+
 ## Verificações
 
 | Comando | O que faz |

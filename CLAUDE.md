@@ -4,19 +4,22 @@ App web para celular que controla as vendas da lanchonete temporária de um reti
 
 Leia [spec.md](spec.md) antes de planejar ou programar. Ele é a fonte das regras; este arquivo traz só o contexto. Se uma decisão mudar, atualize o `spec.md`.
 
-## Situação atual (30/12/2026)
+## Situação atual (31/12/2026)
 
 - A entrevista de requisitos terminou, e as propostas foram revisadas e aprovadas. As decisões estão no `spec.md`.
 - Há protótipos clicáveis do vendedor e do admin e a logo no quadro de Design (veja "Design e protótipos").
 - **Paleta definitiva: Reconectados**, escolhida pelo usuário em 30/12/2026.
 - **Plano de implementação aprovado** em 30/12/2026: 8 etapas (0 a 7), na ordem da seção 8 do spec, com um branch e um PR por etapa.
-- **Etapa 0 em andamento**, no branch `etapa-0-preparacao`. Feitas: 0.1 (spec), 0.2 (projeto Next.js e ferramentas) e 0.3 (GitHub Actions, ainda sem rodar no GitHub).
-- Faltam 0.4 (Supabase de desenvolvimento), 0.5 (prévia na Netlify) e 0.6 (e-mail com anexo pelo Resend). Dependem das contas do usuário.
+- **Etapa 0 em andamento**, no branch `etapa-0-preparacao`. Feitas: 0.1 (spec), 0.2 (projeto Next.js e ferramentas), 0.3 (GitHub Actions, verificado no PR 1) e 0.4 (Supabase de desenvolvimento).
+- Faltam 0.5 (prévia na Netlify) e 0.6 (e-mail com anexo pelo Resend).
+- O banco de desenvolvimento é o projeto `poe-na-conta-app-dev`, na região `us-east-1`. Só tem a extensão `unaccent`. O cadastro público ainda está ligado e deve ser desligado na Etapa 1.
 - As telas do app ainda não existem: a página inicial é provisória. Paleta, fontes e logo entram na Etapa 1.
 
 ## Comandos
 
 `npm run dev`, `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, `npm run build` e `npm run test:e2e` (testa a versão compilada, então rode o build antes).
+
+Banco: `npm run db:push` aplica as migrações no projeto ligado e `npm run db:tipos` gera `src/lib/supabase/tipos.ts`; não edite esse arquivo à mão. Antes de aplicar, rode `npm run db:push -- --dry-run` e confira se o destino é `poe-na-conta-app-dev`: a CLI o rotula como "production", embora seja o de desenvolvimento. Os dois comandos precisam de `--remote`, já incluído; sem ele, a CLI procura um banco local no Docker.
 
 `cacheComponents` e `partialPrefetching`, que o modelo do Next.js liga por padrão, foram desligados: as telas dependem do login e do saldo atual.
 
