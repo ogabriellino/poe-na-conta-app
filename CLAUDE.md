@@ -11,15 +11,17 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 - O login funciona, e o primeiro admin já existe no banco de desenvolvimento. O visual definitivo está aplicado, mas, fora a de usuários, as telas de vendedor e admin ainda dizem "Em construção".
 - **Visual no código:** as cores ficam em `src/app/tema.css`, com nome pelo papel, e as cores padrão do Tailwind estão desligadas; um teste acusa cor solta e contraste baixo. Os componentes base estão em `src/components/ui/`: use-os antes de criar outros. O `CampoDinheiro` trabalha em centavos.
 - **Bordas do celular:** cada tela leva sua cor até a barra de status e a de gestos, com três peças: `themeColor` da área, `FaixaTopo` e o fundo do `body` em `globals.css`. Uma tela com outra cor nas bordas, como a de venda finalizada, precisa das três.
+- **Medidas**, num meio-termo escolhido pelo usuário (mais folga ficou grande no Safari; menos, espremido no Chrome do iPhone): texto em 15,5 px, apoio em 14,5 px, títulos de tela em 23 px, cabeçalho e barra de abas com folga mínima de 10 px nas bordas do celular. Campos de digitação ficam em 16 px ou mais, senão o iPhone amplia a tela; áreas de toque, em 44 px ou mais.
 - **Acesso às telas:** o `src/proxy.ts` renova a sessão e manda quem não tem login para `/entrar`. O papel é conferido em cada página, com `exigirUsuario` ou `exigirAdmin`, porque o layout não roda de novo ao trocar de tela; um teste unitário acusa a página que esquecer. O admin também usa a área do vendedor.
+- **Bloqueio de login:** muitos logins seguidos da mesma rede, inclusive os dos testes, fazem o Supabase recusar todos por alguns minutos (erro 429). Se o `test:rls` ou o `test:e2e` falhar no login, espere antes de repetir. O `src/lib/supabase/buscar.ts` preserva esse erro, para a tela pedir que a pessoa espere.
 - **Usuários:** a tela `/admin/usuarios`, aberta pelo perfil do admin, cria, desativa e redefine senha só de vendedores; o admin vem do script. Ela usa a chave secreta (`src/lib/supabase/admin.ts`), que ignora o RLS. Toda ação de servidor começa com `await exigirAdmin()` ou `await exigirUsuario()`; um teste unitário acusa a que esquecer. Ainda não há como trocar a senha do admin; um comando de terminal foi oferecido ao usuário.
 - As 18 tabelas existem, com RLS só de leitura: ninguém grava direto. Cada gravação virá por uma função do banco.
 
 **Para retomar, nesta ordem:**
 
-1. Confira se o PR 2 já teve merge e se há commits locais por enviar (`git status -sb`, depois de `git fetch`).
-2. Pergunte ao usuário se as faixas brancas sumiram no iPhone 13 e no Galaxy S24 Plus. O ajuste está na prévia do PR 2, mas só dá para confirmar nos aparelhos. Se o branco embaixo ainda incomodar, a opção oferecida foi deixar a barra de abas marrom.
-3. Com a autorização dele, envie o que faltar e faça o merge do PR 2.
+1. Confira se o PR 2 já teve merge e se há mudanças sem commit ou commits por enviar (`git fetch` e depois `git status -sb`). O ajuste das medidas e o do bloqueio de login já foram enviados e estão na prévia.
+2. As faixas brancas sumiram no Safari do iPhone 13, segundo o usuário. Pergunte se também sumiram no Galaxy S24 Plus e se as medidas novas ficaram boas nos aparelhos, no Safari e no Chrome. Se o branco embaixo incomodar no Galaxy, a opção oferecida foi deixar a barra de abas marrom.
+3. Com a autorização dele, faça o merge do PR 2.
 4. Crie o branch da Etapa 2 a partir do `master` atualizado e comece pela tarefa 2.1 do `plano.md`.
 
 **Pendente do usuário:**

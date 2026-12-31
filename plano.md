@@ -15,7 +15,7 @@ Este plano segue a ordem da seção 8 do `spec.md`, em 8 etapas. Cada etapa term
 supabase/migrations/     tabelas, RLS e funções (SQL versionado)
 src/app/(auth)/entrar
 src/app/(vendedor)/      vender, contas, meu-turno, perfil
-src/app/(admin)/admin/   painel, devedores, participantes, cardapio, turnos, vendas, configuracoes
+src/app/(admin)/admin/   painel, devedores, participantes, cardapio, turnos, vendas, usuarios, eventos, configuracoes
 src/features/<dominio>/  componentes, actions, queries e schemas de cada domínio
 src/lib/                 dinheiro, datas, telefone, pix, whatsapp, supabase
 src/components/ui/       componentes visuais sem regra de negócio
@@ -45,7 +45,7 @@ tests/unit, tests/rls, tests/e2e
 
 ### Visual
 
-A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`CLAUDE.md`** (fontes e regras de uso) e o quadro de Design (`VendedorReconectados`, `AdminReconectados` e `Logo`).
+A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`CLAUDE.md`** (fontes, medidas e regras de uso) e o quadro de Design (`VendedorReconectados`, `AdminReconectados` e `Logo`).
 
 | Papel | Cor |
 |---|---|
@@ -92,7 +92,9 @@ A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`
 
 **Código concluído em 31/12/2026, no PR 2.** Faltam:
 
-- [ ] Teste do usuário na prévia, no iPhone 13 e no Galaxy S24 Plus, inclusive as cores nas bordas da tela.
+- [x] Cores nas bordas da tela conferidas pelo usuário no Safari do iPhone 13.
+- [x] Enviar ao PR 2 o ajuste de fontes e folgas e a mensagem de login bloqueado.
+- [ ] Teste do usuário na prévia: fontes e folgas no iPhone 13 (Safari e Chrome); tudo, inclusive as cores nas bordas, no Galaxy S24 Plus.
 - [ ] Merge do PR 2, com a autorização do usuário.
 
 ## Etapa 2: Eventos, cardápio e participantes
