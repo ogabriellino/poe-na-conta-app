@@ -7,12 +7,13 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Situação atual (31/12/2026)
 
 - **Etapa 0 concluída** e no `master` (PR 1).
-- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 a 1.3 concluídas; a próxima é a 1.4 do `plano.md`.
-- O login funciona em `/entrar`, ainda sem o visual definitivo (1.5). A página inicial é provisória, e o `src/proxy.ts` só renova a sessão, sem proteger rotas (1.4). As 18 tabelas existem, vazias, com RLS só de leitura: ninguém grava direto. Cada gravação virá por uma função do banco.
+- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 a 1.4 concluídas; a próxima é a 1.5 do `plano.md`.
+- O login funciona, e o primeiro admin já existe no banco de desenvolvimento. As áreas de vendedor e admin têm só a moldura e a navegação, com telas "Em construção" e sem o visual definitivo (1.5).
+- **Acesso às telas:** o `src/proxy.ts` renova a sessão e manda quem não tem login para `/entrar`. O papel é conferido em cada página, com `exigirUsuario` ou `exigirAdmin`, porque o layout não roda de novo ao trocar de tela; um teste unitário acusa a página que esquecer. O admin também usa a área do vendedor.
+- As 18 tabelas existem, com RLS só de leitura: ninguém grava direto. Cada gravação virá por uma função do banco.
 
 **Pendente do usuário:**
 
-- Etapa 1: criar o primeiro admin no banco de desenvolvimento, com `npm run admin:criar`, e entrar no app. O login ainda não foi testado com uma conta real.
 - Etapa 1, só para o rodapé do login: `JA.png` e `Maranata.png` servem, ou há um original do "MRNT"?
 - Etapa 3, até 15/01: chave Pix, recebedor, cidade e banco, digitados no app.
 - Etapa 7, até 22/01: cardápio com preços e planilha de participantes.

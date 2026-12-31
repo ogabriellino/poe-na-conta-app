@@ -3,7 +3,8 @@ import { NextResponse, type NextRequest } from "next/server";
 import { ambienteSupabase, opcoesCookie } from "@/lib/supabase/ambiente";
 
 // Renova a sessão, que vence a cada hora, para o login durar o turno inteiro.
-// A proteção das rotas por papel entra na tarefa 1.4.
+// Sem sessão, só a entrada abre. O papel é conferido em cada página, com
+// `exigirUsuario` ou `exigirAdmin`, e no banco, pelo RLS.
 export async function proxy(request: NextRequest) {
   let resposta = NextResponse.next({ request });
   const { url, chave } = ambienteSupabase();
@@ -24,8 +25,14 @@ export async function proxy(request: NextRequest) {
       },
     },
   });
-  await supabase.auth.getClaims();
+  const { data: sessao } = await supabase.auth.getClaims();
 
+  if (!sessao && request.nextUrl.pathname !== "/entrar") {
+    const entrada = NextResponse.redirect(new URL("/entrar", request.url));
+    // Leva junto a remoção dos cookies de uma sessão inválida.
+    for (const cookie of resposta.cookies.getAll()) entrada.cookies.set(cookie);
+    return entrada;
+  }
   return resposta;
 }
 

@@ -1,4 +1,5 @@
 import "server-only";
+import { redirect } from "next/navigation";
 import { cache } from "react";
 import { criarClienteServidor } from "@/lib/supabase/servidor";
 
@@ -16,3 +17,17 @@ export const obterPerfil = cache(async () => {
   if (error) throw new Error(`Falha ao ler o perfil: ${error.code}`);
   return data;
 });
+
+/**
+ * Toda página protegida chama `exigirUsuario` ou `exigirAdmin`. Não basta o
+ * layout: ele não roda de novo quando se troca de tela.
+ */
+export async function exigirUsuario() {
+  return (await obterPerfil()) ?? redirect("/entrar");
+}
+
+export async function exigirAdmin() {
+  const perfil = await exigirUsuario();
+  if (perfil.papel !== "admin") redirect("/vender");
+  return perfil;
+}

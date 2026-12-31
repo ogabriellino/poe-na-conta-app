@@ -1,9 +1,11 @@
 import { expect, test } from "@playwright/test";
 
-test("sem login, a página inicial leva para a entrada", async ({ page }) => {
-  await page.goto("/");
-  await expect(page).toHaveURL("/entrar");
-});
+for (const rota of ["/", "/vender", "/perfil", "/admin", "/admin/devedores"]) {
+  test(`sem login, ${rota} leva para a entrada`, async ({ page }) => {
+    await page.goto(rota);
+    await expect(page).toHaveURL("/entrar");
+  });
+}
 
 test("credenciais erradas mostram o erro e mantêm o usuário", async ({
   page,
