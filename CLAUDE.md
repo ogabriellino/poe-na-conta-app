@@ -62,7 +62,7 @@ Quadro de Design, privado do usuário: https://claude.ai/artifact/CAPNzuMrTYtybD
 | Logo e paleta definitiva | `Logo` |
 
 - O usuário pode editar o quadro à mão. Leia a versão atual antes de mudar algo e não apague os protótipos existentes.
-- As referências visuais estão em `design-references/`: telas de PDV e os avatares do retiro "Reconectados" (`Avatar1.png` e `Avatar2.png`). `deprecated/` guarda exportações antigas; não use como referência.
+- As referências visuais estão em `design-references/`: telas de PDV e os avatares do retiro "Reconectados" (`Avatar1.png` e `Avatar2.png`).
 - **Logo:** o "õ" de "Põe" dentro de uma comanda com a borda picotada, com uma cruz no centro. Aprovada pelo usuário em 30/12/2026; não altere o desenho sem perguntar.
 - **Fontes:** Bricolage Grotesque nos títulos e valores; Figtree no resto.
 - **Cores:** a tabela da paleta está na seção 4 do `spec.md`. Não use as cores da Açaí e maracujá.
