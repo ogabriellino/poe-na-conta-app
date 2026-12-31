@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 
-for (const rota of ["/", "/vender", "/perfil", "/admin", "/admin/devedores"]) {
+for (const rota of ["/", "/vender", "/perfil", "/admin", "/admin/usuarios"]) {
   test(`sem login, ${rota} leva para a entrada`, async ({ page }) => {
     await page.goto(rota);
     await expect(page).toHaveURL("/entrar");

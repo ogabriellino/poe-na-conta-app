@@ -21,9 +21,14 @@ export default async function Perfil() {
           </p>
         </Cartao>
         {papel === "admin" && (
-          <Link href="/admin" className={estiloBotao("secundario")}>
-            Ir para a área do admin
-          </Link>
+          <>
+            <Link href="/admin" className={estiloBotao("secundario")}>
+              Ir para a área do admin
+            </Link>
+            <Link href="/admin/usuarios" className={estiloBotao("secundario")}>
+              Usuários
+            </Link>
+          </>
         )}
         <form action={sair}>
           <Botao variante="secundario">Sair</Botao>

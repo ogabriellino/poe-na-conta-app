@@ -12,6 +12,12 @@ export const esquemaUsuario = z
     "Use só letras sem acento, números, ponto, hífen ou sublinhado.",
   );
 
+export const esquemaNome = z
+  .string()
+  .trim()
+  .min(1, "Digite o nome.")
+  .max(60, "O nome pode ter no máximo 60 letras.");
+
 /** Regra para senhas novas. O Supabase não aceita mais de 72 bytes. */
 export const esquemaSenhaNova = z
   .string()

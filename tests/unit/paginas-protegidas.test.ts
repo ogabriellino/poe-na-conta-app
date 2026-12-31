@@ -6,6 +6,30 @@ const paginas = globSync("src/app/**/page.tsx")
   .map((caminho) => caminho.replaceAll("\\", "/"))
   .filter((caminho) => !publicas.includes(caminho));
 
+const acoes = globSync("src/features/*/actions.ts")
+  .map((caminho) => caminho.replaceAll("\\", "/"))
+  .filter((caminho) => caminho !== "src/features/acesso/actions.ts")
+  .flatMap((caminho) =>
+    readFileSync(caminho, "utf8")
+      .split(/^export async function /m)
+      .slice(1)
+      .map((codigo) => ({
+        acao: `${caminho}: ${codigo.split("(")[0]}`,
+        codigo,
+      })),
+  );
+
+// Qualquer pessoa pode chamar uma ação direto, sem abrir a página dela.
+describe("ações protegidas", () => {
+  it("encontra as ações", () => {
+    expect(acoes.length).toBeGreaterThan(0);
+  });
+
+  it.each(acoes)("$acao confere o acesso antes de tudo", ({ codigo }) => {
+    expect(codigo).toMatch(/\{\n  await exigir(Usuario|Admin)\(\);/);
+  });
+});
+
 // O layout não protege a página: cada uma precisa conferir o acesso.
 describe("páginas protegidas", () => {
   it("encontra as páginas", () => {
