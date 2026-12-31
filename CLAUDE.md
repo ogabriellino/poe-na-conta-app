@@ -7,7 +7,7 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Situação atual (31/12/2026)
 
 - **Etapa 0 concluída** e no `master` (PR 1).
-- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 a 1.6 concluídas; a próxima é a 1.7 do `plano.md`.
+- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 a 1.7 concluídas; falta o PR da etapa. Depois, a próxima é a 2.1 do `plano.md`.
 - O login funciona, e o primeiro admin já existe no banco de desenvolvimento. O visual definitivo está aplicado, mas, fora a de usuários, as telas de vendedor e admin ainda dizem "Em construção".
 - **Visual no código:** as cores ficam em `src/app/tema.css`, com nome pelo papel, e as cores padrão do Tailwind estão desligadas; um teste acusa cor solta e contraste baixo. Os componentes base estão em `src/components/ui/`: use-os antes de criar outros. O `CampoDinheiro` trabalha em centavos.
 - **Acesso às telas:** o `src/proxy.ts` renova a sessão e manda quem não tem login para `/entrar`. O papel é conferido em cada página, com `exigirUsuario` ou `exigirAdmin`, porque o layout não roda de novo ao trocar de tela; um teste unitário acusa a página que esquecer. O admin também usa a área do vendedor.
@@ -43,6 +43,8 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Comandos
 
 `npm run dev`, `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, `npm run build` e `npm run test:e2e` (testa a versão compilada, então rode o build antes).
+
+`npm run test:rls` testa as permissões no Supabase de desenvolvimento, com contas e dados fictícios que ele cria e apaga no fim, inclusive as sobras de uma execução interrompida. Leva cerca de 40 segundos, usa a CLI já conectada e não roda no Actions. Rode-o quando mudar tabela, política ou função do banco; tabela nova precisa entrar na lista do teste. Ele não roda se já houver um evento ativo.
 
 `npm run admin:criar` cria o primeiro admin e pede a senha no terminal; quem roda é o usuário. O e-mail interno de cada conta é `<usuario>@poe-na-conta.internal`.
 

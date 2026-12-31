@@ -86,7 +86,7 @@ A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`
 - [x] 1.4 Proteção de rotas por papel e layouts de vendedor e admin.
 - [x] 1.5 Exportar a logo do quadro de Design para `public/` (símbolo, versão clara e ícones do app); tema com as variáveis de cor e as fontes; componentes base (botão, campo, campo de dinheiro, cartão, diálogo, gaveta, aviso) e estados de carregamento, vazio e erro.
 - [x] 1.6 Tela de usuários: criar, desativar e redefinir senha.
-- [ ] 1.7 Testes de RLS com contas reais de vendedor, admin, usuário desativado e anônimo.
+- [x] 1.7 Testes de RLS com contas reais de vendedor, admin, usuário desativado e anônimo.
 
 **Pronto quando:** um vendedor, acessando o banco direto com a própria conta, não lê telefones nem grava em tabelas financeiras.
 
