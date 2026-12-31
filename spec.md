@@ -334,13 +334,13 @@ Fontes: [Netlify, créditos](https://docs.netlify.com/manage/accounts-and-billin
 - [x] Cores e logo do app: paleta Reconectados e logo aprovadas (30/12/2026)
 - [ ] Arquivos originais dos logotipos JA e MRNT, em SVG, PDF ou PNG grande
 - [ ] Contas na Netlify, no Supabase e no Resend
-- [ ] Informar se a conta da Netlify já tem outros sites, que dividiriam os créditos
+- [x] Informar se a conta da Netlify já tem outros sites: não tem (31/12/2026)
 - [x] Revisar as propostas da especificação (30/12/2026)
 
 **Técnicas**
 - [ ] Testar o envio do Resend com anexo. A documentação confirma que, sem domínio verificado, ele só envia ao e-mail do dono da conta, que por isso deve ser o que receberá o backup
 - [ ] Testar o tamanho máximo da mensagem no link do WhatsApp em Android e iPhone
-- [ ] Testar o Next.js 16 em uma prévia da Netlify, incluindo `proxy.ts`. A documentação da Netlify informa suporte à versão 16
+- [x] Testar o Next.js 16 em uma prévia da Netlify, incluindo `proxy.ts` (31/12/2026)
 - [ ] Testar o QR Code Pix com aplicativos de bancos diferentes
 
 ## 8. Ordem de construção
