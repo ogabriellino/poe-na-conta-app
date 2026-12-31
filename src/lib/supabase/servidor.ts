@@ -6,8 +6,10 @@ import type { Database } from "./tipos";
 
 /** Cliente com a sessão de quem fez o pedido: o RLS vale sempre. */
 export async function criarClienteServidor() {
-  const { url, chave } = ambienteSupabase();
+  // Os cookies vêm primeiro: assim o build sabe que a tela depende do login e
+  // não tenta gerá-la, o que falharia onde não há as variáveis, como no Actions.
   const loja = await cookies();
+  const { url, chave } = ambienteSupabase();
 
   return createServerClient<Database>(url, chave, {
     cookieOptions: opcoesCookie,
