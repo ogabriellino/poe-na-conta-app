@@ -31,7 +31,7 @@ export function Falha({
   return (
     <div className="mx-auto grid max-w-sm justify-items-center gap-4 px-4 py-12 text-center">
       <CircleAlert aria-hidden size={40} className="text-erro" />
-      <h1 className="font-titulo text-2xl font-bold">{titulo}</h1>
+      <h1 className="font-titulo text-[22.5px] font-bold">{titulo}</h1>
       {children}
     </div>
   );

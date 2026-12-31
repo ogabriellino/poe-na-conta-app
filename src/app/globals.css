@@ -46,6 +46,7 @@
   body {
     background: var(--cor-fundo);
     color: var(--cor-texto);
+    font-size: 15.5px;
     line-height: 1.35;
     /* Algarismos com a mesma largura, para os valores alinharem. */
     font-variant-numeric: tabular-nums;

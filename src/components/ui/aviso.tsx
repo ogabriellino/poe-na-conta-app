@@ -34,7 +34,7 @@ export function ProvedorAvisos({ children }: { children: ReactNode }) {
       {/* Sempre na página, para o leitor de tela anunciar o que entra nela. */}
       <div
         role="status"
-        className="pointer-events-none fixed inset-x-4 bottom-24 z-10 mx-auto max-w-md"
+        className="pointer-events-none fixed inset-x-4 bottom-[calc(5rem+env(safe-area-inset-bottom))] z-10 mx-auto max-w-md"
       >
         {aviso && (
           <p className="flex items-center gap-2.5 rounded-[14px] bg-aviso px-4 py-3.5 font-semibold text-sobre-aviso">

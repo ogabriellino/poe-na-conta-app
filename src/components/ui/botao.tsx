@@ -9,7 +9,7 @@ const variantes = {
 
 /** Classes do botão, para usar também em links. */
 export function estiloBotao(variante: keyof typeof variantes = "principal") {
-  return `flex min-h-13.5 w-full items-center justify-center gap-2 rounded-2xl px-5 text-[17px] font-bold disabled:opacity-60 ${variantes[variante]}`;
+  return `flex min-h-12.5 w-full items-center justify-center gap-2 rounded-2xl px-5 text-[16.5px] font-bold disabled:opacity-60 ${variantes[variante]}`;
 }
 
 type Props = Omit<ComponentProps<"button">, "className"> & {

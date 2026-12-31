@@ -91,7 +91,7 @@ function Identificacao({ usuario }: { usuario: Usuario }) {
   return (
     <span className="grid min-w-0 gap-0.5">
       <span className="font-bold wrap-anywhere">{usuario.nome}</span>
-      <span className="text-[15px] text-texto-suave">
+      <span className="text-[14.5px] text-texto-suave">
         {usuario.usuario} · {usuario.papel === "admin" ? "Admin" : "Vendedor"}
         {!usuario.ativo && " · Desativado"}
       </span>
@@ -188,7 +188,7 @@ function Detalhes({
       >
         <input type="hidden" name="id" value={usuario.id} />
         <input type="hidden" name="ativo" value={String(!usuario.ativo)} />
-        <p className="text-[15px] text-texto-suave">
+        <p className="text-[14.5px] text-texto-suave">
           {usuario.ativo
             ? "Ao desativar, a pessoa perde o acesso na hora. O que ela registrou continua no app, e você pode reativá-la depois."
             : "Ao reativar, a pessoa volta a entrar com o mesmo usuário e senha."}

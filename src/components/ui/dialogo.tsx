@@ -46,7 +46,7 @@ function Janela({
           className={`fixed z-20 grid max-h-[90dvh] gap-4 overflow-y-auto bg-superficie p-5 ${posicoes[posicao]}`}
         >
           <div className="flex items-start justify-between gap-3">
-            <Dialog.Title className="pt-2 font-titulo text-[22px] leading-tight font-bold">
+            <Dialog.Title className="pt-2 font-titulo text-[21px] leading-tight font-bold">
               {titulo}
             </Dialog.Title>
             <Dialog.Close
