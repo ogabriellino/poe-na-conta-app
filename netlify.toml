@@ -4,3 +4,8 @@
   # Cada publicação em produção gasta 15 dos 300 créditos do mês. Até a Etapa 7,
   # só as prévias são compiladas: saída 0 cancela, saída 1 compila.
   ignore = "test \"$CONTEXT\" = production"
+
+# Declarado aqui porque a Netlify não ativou o adaptador sozinha: sem ele, a
+# pasta .next é publicada como arquivos soltos e todas as páginas dão 404.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
