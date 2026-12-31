@@ -7,8 +7,8 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Situação atual (31/12/2026)
 
 - **Etapa 0 concluída** e no `master` (PR 1).
-- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 e 1.1 concluídas; a próxima é a 1.2 do `plano.md`.
-- O app ainda não tem telas: a página inicial é provisória. As 18 tabelas existem, vazias e fechadas: têm RLS ligado, sem políticas.
+- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 a 1.2 concluídas; a próxima é a 1.3 do `plano.md`.
+- O app ainda não tem telas: a página inicial é provisória. As 18 tabelas existem, vazias, com RLS só de leitura: ninguém grava direto. Cada gravação virá por uma função do banco.
 
 **Pendente do usuário:**
 
@@ -19,7 +19,7 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Serviços
 
 - **GitHub:** repositório privado `ogabriellino/poe-na-conta-app`. O Actions roda lint, formatação, tipos, testes unitários e build nos PRs e no `master`; enviar um branch sem PR não roda nada. O `gh` não está instalado: abra e edite PRs pelo navegador do app.
-- **Supabase:** só existe o de desenvolvimento, `poe-na-conta-app-dev`, em `us-east-1`, já ligado à CLI. Migração aplicada não se edita: cria-se outra. Tabelas novas não ganham permissão na API: além da política de RLS, precisam de `GRANT` explícito. O **cadastro público ainda está ligado** e deve ser desligado na Etapa 1.
+- **Supabase:** só existe o de desenvolvimento, `poe-na-conta-app-dev`, em `us-east-1`, já ligado à CLI. Migração aplicada não se edita: cria-se outra. Tabelas novas não ganham permissão na API: além da política de RLS, precisam de `GRANT` explícito, inclusive para a chave secreta, que hoje só acessa `perfis`. As funções de apoio do RLS ficam no esquema `privado`, fora da API. O **cadastro público ainda está ligado** e deve ser desligado na Etapa 1.
 - **Netlify:** site `poe-na-conta-app-dev`, plano gratuito, ligado ao GitHub. Tinha 285 créditos em 31/12/2026; o ciclo vai até 28/01/2027.
   - Cada PR gera uma prévia em `https://deploy-preview-<PR>--poe-na-conta-app-dev.netlify.app`. Ela é privada e pede login da Netlify. Tem só as duas variáveis públicas do Supabase; se a Etapa 1 precisar da chave secreta na prévia, pergunte antes de colocá-la.
   - O `netlify.toml` cancela as publicações em produção até a Etapa 7. O merge do PR 1 confirmou que a trava funciona e não gasta créditos.
