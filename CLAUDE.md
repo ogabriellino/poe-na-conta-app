@@ -16,7 +16,7 @@ Leia [spec.md](spec.md) antes de planejar ou programar. Ele é a fonte das regra
 - O servidor da Netlify fica em `us-east-2`. A leitura do banco de desenvolvimento (`us-east-1`) levou 46 ms na mediana de 20 aberturas. Crie o banco de produção em `us-east-2`, ou em `us-east-1` se não houver; um banco em São Paulo ficaria longe do servidor.
 - O adaptador `@netlify/plugin-nextjs` está declarado no `netlify.toml`, com versão fixa. Sem ele, todas as páginas dão 404. No Windows, `netlify deploy` falha ao empacotar o `proxy.ts`: use as prévias do PR.
 - O `netlify.toml` cancela as publicações em produção até a Etapa 7. A página `/diagnostico`, o `src/proxy.ts` atual e a função `diagnostico` do banco são provisórios e saem na Etapa 1.
-- Falta 0.6 (e-mail com anexo pelo Resend).
+- 0.6: o Resend entregou um e-mail com planilha anexa em 31/12/2026, com o remetente `onboarding@resend.dev`, sem domínio próprio. Falta o usuário confirmar que recebeu e abriu a planilha.
 - O banco de desenvolvimento é o projeto `poe-na-conta-app-dev`, na região `us-east-1`. Só tem a extensão `unaccent`. O cadastro público ainda está ligado e deve ser desligado na Etapa 1.
 - As telas do app ainda não existem: a página inicial é provisória. Paleta, fontes e logo entram na Etapa 1.
 
@@ -43,7 +43,7 @@ Banco: `npm run db:push` aplica as migrações no projeto ligado e `npm run db:t
 
 ## Tecnologia
 
-Next.js com TypeScript, Netlify, Supabase (Postgres e login) e, para o e-mail de backup, Resend (falta uma verificação). Tudo em planos gratuitos.
+Next.js com TypeScript, Netlify, Supabase (Postgres e login) e, para o e-mail de backup, Resend. Tudo em planos gratuitos.
 
 O usuário escolheu Next.js com Netlify no lugar da sugestão inicial, React na Cloudflare. Não troque sem perguntar.
 

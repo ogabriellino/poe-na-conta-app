@@ -270,7 +270,7 @@ Definitiva: **Reconectados**, com base nos avatares do retiro. Escolhida em 30/1
 
 - **Next.js com TypeScript** na **Netlify**
 - **Supabase**: Postgres e autenticação
-- **Resend**: e-mail do backup, sujeito à verificação da seção 7
+- **Resend**: e-mail do backup
 - **Agendamento**: Netlify Scheduled Functions
 
 ### Requisitos técnicos
@@ -333,12 +333,12 @@ Fontes: [Netlify, créditos](https://docs.netlify.com/manage/accounts-and-billin
 - [ ] Chave Pix, nome do recebedor, cidade e banco (configurar no app, não guardar no repositório)
 - [x] Cores e logo do app: paleta Reconectados e logo aprovadas (30/12/2026)
 - [ ] Arquivos originais dos logotipos JA e MRNT, em SVG, PDF ou PNG grande
-- [ ] Contas na Netlify, no Supabase e no Resend
+- [x] Contas na Netlify, no Supabase e no Resend (31/12/2026)
 - [x] Informar se a conta da Netlify já tem outros sites: não tem (31/12/2026)
 - [x] Revisar as propostas da especificação (30/12/2026)
 
 **Técnicas**
-- [ ] Testar o envio do Resend com anexo. A documentação confirma que, sem domínio verificado, ele só envia ao e-mail do dono da conta, que por isso deve ser o que receberá o backup
+- [x] Testar o envio do Resend com anexo: entregue (31/12/2026). Sem domínio verificado, ele só envia ao e-mail do dono da conta, que por isso deve ser o que recebe o backup
 - [ ] Testar o tamanho máximo da mensagem no link do WhatsApp em Android e iPhone
 - [x] Testar o Next.js 16 em uma prévia da Netlify, incluindo `proxy.ts` (31/12/2026)
 - [ ] Testar o QR Code Pix com aplicativos de bancos diferentes
