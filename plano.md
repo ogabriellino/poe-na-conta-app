@@ -84,7 +84,7 @@ A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`
 - [x] 1.2 RLS em todas as tabelas; `contatos` e `contatos_devolucao` legíveis só pelo admin.
 - [x] 1.3 Login por usuário e senha (e-mail interno gerado a partir do usuário), cadastro público desligado, script para criar o primeiro admin.
 - [x] 1.4 Proteção de rotas por papel e layouts de vendedor e admin.
-- [ ] 1.5 Exportar a logo do quadro de Design para `public/` (símbolo, versão clara e ícones do app); tema com as variáveis de cor e as fontes; componentes base (botão, campo, campo de dinheiro, cartão, diálogo, gaveta, aviso) e estados de carregamento, vazio e erro.
+- [x] 1.5 Exportar a logo do quadro de Design para `public/` (símbolo, versão clara e ícones do app); tema com as variáveis de cor e as fontes; componentes base (botão, campo, campo de dinheiro, cartão, diálogo, gaveta, aviso) e estados de carregamento, vazio e erro.
 - [ ] 1.6 Tela de usuários: criar, desativar e redefinir senha.
 - [ ] 1.7 Testes de RLS com contas reais de vendedor, admin, usuário desativado e anônimo.
 
@@ -169,7 +169,6 @@ A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`
 
 | Item | Necessário para | Data limite |
 |---|---|---|
-| Logotipos JA e MRNT originais (SVG, PDF ou PNG grande). `JA.png` e `Maranata.png` já estão na pasta; confirmar se servem, pois o segundo traz "MARANATA" e o protótipo usa "MRNT" | rodapé do login, Etapa 1 | 15/01 |
 | Chave Pix, recebedor, banco e cidade (digitados no app) | teste do QR, Etapa 3 | 15/01 |
 | Lista de produtos com preços | Etapa 7 | 22/01 |
 | Planilha de participantes, com família e responsável | Etapa 7 | 22/01 |

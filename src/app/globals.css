@@ -1,1 +1,67 @@
 @import "tailwindcss";
+@import "./tema.css";
+
+@theme inline {
+  /* Sem as cores padrão do Tailwind: só valem as do tema. */
+  --color-*: initial;
+  --color-marca: var(--cor-marca);
+  --color-sobre-marca: var(--cor-sobre-marca);
+  --color-sobre-marca-suave: var(--cor-sobre-marca-suave);
+  --color-principal: var(--cor-principal);
+  --color-sobre-principal: var(--cor-sobre-principal);
+  --color-selecao: var(--cor-selecao);
+  --color-sobre-selecao: var(--cor-sobre-selecao);
+  --color-secundaria: var(--cor-secundaria);
+  --color-sobre-secundaria: var(--cor-sobre-secundaria);
+  --color-fundo: var(--cor-fundo);
+  --color-superficie: var(--cor-superficie);
+  --color-texto: var(--cor-texto);
+  --color-texto-suave: var(--cor-texto-suave);
+  --color-borda: var(--cor-borda);
+  --color-borda-campo: var(--cor-borda-campo);
+  --color-entrada: var(--cor-entrada);
+  --color-entrada-bolinhas: var(--cor-entrada-bolinhas);
+  --color-finalizada: var(--cor-finalizada);
+  --color-finalizada-bolinhas: var(--cor-finalizada-bolinhas);
+  --color-selo: var(--cor-selo);
+  --color-sobre-selo: var(--cor-sobre-selo);
+  --color-divida: var(--cor-divida);
+  --color-divida-fundo: var(--cor-divida-fundo);
+  --color-recebido: var(--cor-recebido);
+  --color-recebido-fundo: var(--cor-recebido-fundo);
+  --color-erro: var(--cor-erro);
+  --color-aviso: var(--cor-aviso);
+  --color-sobre-aviso: var(--cor-sobre-aviso);
+
+  --font-sans: var(--fonte-texto), "Segoe UI", sans-serif;
+  --font-titulo: var(--fonte-titulo), "Trebuchet MS", sans-serif;
+}
+
+@layer base {
+  body {
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.35;
+    /* Algarismos com a mesma largura, para os valores alinharem. */
+    font-variant-numeric: tabular-nums;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--cor-foco);
+    outline-offset: 2px;
+  }
+
+  /* Azul sobre café não aparece: nas áreas escuras, o foco é amarelo. */
+  .bg-marca {
+    --cor-foco: var(--cor-principal);
+  }
+}
+
+/* Imagem usada só como silhueta: a cor vem do tema, com `bg-...`. */
+@utility silhueta {
+  mask: var(--silhueta) center bottom / 100% auto no-repeat;
+}

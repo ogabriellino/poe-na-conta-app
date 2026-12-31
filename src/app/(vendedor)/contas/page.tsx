@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cabecalho } from "@/components/cabecalho";
+import { Vazio } from "@/components/ui/estados";
 import { exigirUsuario } from "@/features/acesso/queries";
 
 export const metadata: Metadata = { title: "Contas | Põe na Conta" };
@@ -10,7 +11,9 @@ export default async function Contas() {
   return (
     <>
       <Cabecalho titulo="Contas" />
-      <main className="p-4">Em construção.</main>
+      <main>
+        <Vazio>Em construção.</Vazio>
+      </main>
     </>
   );
 }

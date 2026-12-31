@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Cabecalho } from "@/components/cabecalho";
+import { Botao, estiloBotao } from "@/components/ui/botao";
+import { Cartao } from "@/components/ui/cartao";
 import { sair } from "@/features/acesso/actions";
 import { exigirUsuario } from "@/features/acesso/queries";
 
@@ -13,24 +15,18 @@ export default async function Perfil() {
     <>
       <Cabecalho titulo="Meu perfil" />
       <main className="grid gap-4 p-4">
-        <div>
-          <p className="font-bold">{nome}</p>
-          <p>
+        <Cartao titulo={nome}>
+          <p className="text-texto-suave">
             {usuario} · {papel === "admin" ? "Admin" : "Vendedor"}
           </p>
-        </div>
+        </Cartao>
         {papel === "admin" && (
-          <Link
-            href="/admin"
-            className="grid h-12 place-content-center rounded-lg border font-bold"
-          >
+          <Link href="/admin" className={estiloBotao("secundario")}>
             Ir para a área do admin
           </Link>
         )}
         <form action={sair}>
-          <button className="h-12 w-full rounded-lg border font-bold">
-            Sair
-          </button>
+          <Botao variante="secundario">Sair</Botao>
         </form>
       </main>
     </>

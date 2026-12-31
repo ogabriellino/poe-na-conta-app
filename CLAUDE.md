@@ -7,14 +7,14 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Situação atual (31/12/2026)
 
 - **Etapa 0 concluída** e no `master` (PR 1).
-- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 a 1.4 concluídas; a próxima é a 1.5 do `plano.md`.
-- O login funciona, e o primeiro admin já existe no banco de desenvolvimento. As áreas de vendedor e admin têm só a moldura e a navegação, com telas "Em construção" e sem o visual definitivo (1.5).
+- **Etapa 1 em andamento** (banco, login e permissões), no branch `etapa-1-banco-e-login`. Tarefas 1.0 a 1.5 concluídas; a próxima é a 1.6 do `plano.md`.
+- O login funciona, e o primeiro admin já existe no banco de desenvolvimento. O visual definitivo está aplicado, mas as telas de vendedor e admin ainda dizem "Em construção".
+- **Visual no código:** as cores ficam em `src/app/tema.css`, com nome pelo papel, e as cores padrão do Tailwind estão desligadas; um teste acusa cor solta e contraste baixo. Os componentes base estão em `src/components/ui/`: use-os antes de criar outros. O `CampoDinheiro` trabalha em centavos.
 - **Acesso às telas:** o `src/proxy.ts` renova a sessão e manda quem não tem login para `/entrar`. O papel é conferido em cada página, com `exigirUsuario` ou `exigirAdmin`, porque o layout não roda de novo ao trocar de tela; um teste unitário acusa a página que esquecer. O admin também usa a área do vendedor.
 - As 18 tabelas existem, com RLS só de leitura: ninguém grava direto. Cada gravação virá por uma função do banco.
 
 **Pendente do usuário:**
 
-- Etapa 1, só para o rodapé do login: `JA.png` e `Maranata.png` servem, ou há um original do "MRNT"?
 - Etapa 3, até 15/01: chave Pix, recebedor, cidade e banco, digitados no app.
 - Etapa 7, até 22/01: cardápio com preços e planilha de participantes.
 
@@ -90,7 +90,7 @@ Quadro de Design, privado do usuário: https://claude.ai/artifact/CAPNzuMrTYtybD
 - A pedido do usuário: fundo do login em creme (`#FFF6D9`) com bolinhas amarelas (`#FFCE00`); venda finalizada em amarelo com bolinhas em amarelo-escuro (`#E0A100`); selo "Turno 1 aberto" em amarelo-claro (`#FFF0B8`) com texto café. Não use azul nesses elementos.
 - Vermelho e verde indicam estados; não os use como decoração. Não use texto amarelo sobre fundo claro.
 - As cores do Reconectados são deste retiro, e o app atende vários eventos. Deixe as cores em variáveis, fáceis de trocar.
-- Os logotipos JA e MRNT aparecem em creme no rodapé do login do Reconectados, a pedido do usuário. Foram extraídos do `Avatar2.png`, em baixa resolução: para o app, use os originais. `JA.png` e `Maranata.png` já estão em `design-references/`, mas confirme com o usuário, pois o segundo traz "MARANATA" e o protótipo usa "MRNT", como nos avatares. A marca "Reconectados" não foi usada; pergunte antes de incluí-la.
+- Os logotipos JA e MRNT aparecem em creme no rodapé do login do Reconectados, a pedido do usuário. Vêm dos originais `JA.png` e `mrnt.png`, de `design-references/`; em `public/marca/` ficam só as silhuetas, pintadas com a cor do tema. `Maranata.png` não é usado. A marca "Reconectados" não foi usada; pergunte antes de incluí-la.
 
 **Limites dos protótipos:**
 
