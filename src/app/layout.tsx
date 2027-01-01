@@ -24,7 +24,13 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${titulo.variable} ${texto.variable}`}>
+    // O Chrome do iPhone acrescenta um atributo ao `html` antes do React, que
+    // acusaria diferença. Vale só para esta tag, não para o conteúdo.
+    <html
+      lang="pt-BR"
+      className={`${titulo.variable} ${texto.variable}`}
+      suppressHydrationWarning
+    >
       <body className="min-h-dvh font-sans antialiased">
         <ProvedorAvisos>{children}</ProvedorAvisos>
       </body>
