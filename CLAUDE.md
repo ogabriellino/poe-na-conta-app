@@ -8,21 +8,26 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 
 - **Etapa 0 concluída** e no `master` (PR 1).
 - **Etapa 1 concluída** (banco, login e permissões) e no `master` (PR 2).
-- **Etapa 2 ainda não começou.** O branch dela, `etapa-2-eventos-cardapio-participantes`, já existe, só no computador do usuário e apenas com commits de documentos.
-- O login funciona, e o primeiro admin já existe no banco de desenvolvimento. O visual definitivo está aplicado, mas, fora a de usuários, as telas de vendedor e admin ainda dizem "Em construção".
+- **Etapa 2 implementada** (eventos, cardápio e participantes) no branch `etapa-2-eventos-cardapio-participantes`, só no computador do usuário. As migrações dela já estão no banco de desenvolvimento. Faltam o PR, o teste do usuário no celular e o merge.
+- O login funciona, e o primeiro admin já existe no banco de desenvolvimento. Ainda dizem "Em construção": Vender, Meu turno, Painel e Cobrança. A tela Contas só busca e cadastra; saldo e pagamento vêm na Etapa 4.
 - **Visual no código:** as cores ficam em `src/app/tema.css`, com nome pelo papel, e as cores padrão do Tailwind estão desligadas; um teste acusa cor solta e contraste baixo. Os componentes base estão em `src/components/ui/`: use-os antes de criar outros. O `CampoDinheiro` trabalha em centavos.
 - **Bordas do celular:** cada tela leva sua cor até a barra de status e a de gestos, com três peças: `themeColor` da área, `FaixaTopo` e o fundo do `body` em `globals.css`. Uma tela com outra cor nas bordas, como a de venda finalizada, precisa das três.
 - **Medidas**, num meio-termo escolhido pelo usuário (mais folga ficou grande no Safari; menos, espremido no Chrome do iPhone): texto em 15,5 px, apoio em 14,5 px, títulos de tela em 23 px, cabeçalho e barra de abas com folga mínima de 10 px nas bordas do celular. Campos de digitação ficam em 16 px ou mais, senão o iPhone amplia a tela; áreas de toque, em 44 px ou mais.
 - **Acesso às telas:** o `src/proxy.ts` renova a sessão e manda quem não tem login para `/entrar`. O papel é conferido em cada página, com `exigirUsuario` ou `exigirAdmin`, porque o layout não roda de novo ao trocar de tela; um teste unitário acusa a página que esquecer. O admin também usa a área do vendedor.
 - **Bloqueio de login:** muitos logins seguidos da mesma rede, inclusive os dos testes, fazem o Supabase recusar todos por alguns minutos (erro 429). Se o `test:rls` ou o `test:e2e` falhar no login, espere antes de repetir. O `src/lib/supabase/buscar.ts` preserva esse erro, para a tela pedir que a pessoa espere.
 - **Usuários:** a tela `/admin/usuarios`, aberta pelo perfil do admin, cria, desativa e redefine senha só de vendedores; o admin vem do script. Ela usa a chave secreta (`src/lib/supabase/admin.ts`), que ignora o RLS. Toda ação de servidor começa com `await exigirAdmin()` ou `await exigirUsuario()`; um teste unitário acusa a que esquecer. Ainda não há como trocar a senha do admin; um comando de terminal foi oferecido ao usuário.
-- As 18 tabelas existem, com RLS só de leitura: ninguém grava direto. Cada gravação virá por uma função do banco.
+- As 18 tabelas existem, com RLS só de leitura: ninguém grava direto. Cada gravação passa por uma função do banco.
+- **Funções de gravação:** siga o modelo de `20270101120000_funcoes_eventos.sql`. Elas começam com `privado.exigir_admin()` ou `privado.exigir_usuario()`, recusam por regra com `privado.recusar(mensagem, campo)` e têm a execução tirada de `public` e `anon`. Na ação, `resultadoDoBanco` leva a mensagem ao formulário. Função nova entra na lista de `tests/rls/funcoes.test.ts`, que acusa a que faltar.
+- **Id vindo da tela:** o formulário cria o id com `novoId()`, e repetir o envio não grava duas vezes. Os campos são controlados, para um erro não apagar o que foi digitado.
+- **Evento nas telas do admin:** Produtos e Participantes mostram o evento ativo ou o do endereço (`?evento=`), aberto pela tela Eventos, no perfil. O aviso de evento de teste fica no `Cabecalho`, que só pode ser usado em Server Components; nos `error.tsx` e `loading.tsx`, use o `CabecalhoVazio`.
+- **Ícones das categorias:** a chave de `src/features/cardapio/icones.tsx` é gravada no banco. Não a renomeie.
 
 **Para retomar, nesta ordem:**
 
-1. Confira se está no branch da Etapa 2 e se há mudanças sem commit (`git fetch` e depois `git status -sb`). O branch ainda não tem par no GitHub, então é normal não aparecer nada sobre commits por enviar.
-2. Faça a tarefa 2.1 do `plano.md`, que traz notas do que já existe no banco. Enviar o branch e abrir o PR da Etapa 2 dependem da autorização do usuário.
-3. O usuário autorizou o merge do PR 2 sem comentar o teste das medidas novas nem do Galaxy S24 Plus. Se ele relatar algo, ajuste na Etapa 2. Para o branco embaixo no Galaxy, a opção oferecida foi deixar a barra de abas marrom.
+1. Confira se está no branch da Etapa 2 e se há mudanças sem commit (`git fetch` e depois `git status -sb`).
+2. Se a Etapa 2 ainda não foi enviada, peça autorização para enviar o branch e abrir o PR. Com o PR aberto, peça o teste no celular. Na prévia, essas telas funcionam, porque não usam a chave secreta.
+3. Depois do merge, a Etapa 3 começa em um branch próprio, pela tarefa 3.1 do `plano.md`.
+4. O usuário autorizou o merge do PR 2 sem comentar o teste das medidas novas nem do Galaxy S24 Plus. Se ele relatar algo, ajuste. Para o branco embaixo no Galaxy, a opção oferecida foi deixar a barra de abas marrom.
 
 **Pendente do usuário:**
 
@@ -52,9 +57,9 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 
 ## Comandos
 
-`npm run dev`, `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, `npm run build` e `npm run test:e2e` (testa a versão compilada, então rode o build antes).
+`npm run dev`, `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, `npm run build` e `npm run test:e2e` (testa a versão compilada, então rode o build antes). O `test:e2e` também cria contas e eventos temporários no Supabase de desenvolvimento: não o rode junto com o `test:rls`. Com a variável `CAPTURAS`, ele guarda imagens das telas na pasta indicada.
 
-`npm run test:rls` testa as permissões no Supabase de desenvolvimento, com contas e dados fictícios que ele cria e apaga no fim, inclusive as sobras de uma execução interrompida. Leva cerca de 40 segundos, usa a CLI já conectada e não roda no Actions. Rode-o quando mudar tabela, política ou função do banco; tabela nova precisa entrar na lista do teste. Ele não roda se já houver um evento ativo: resolva isso na tarefa 2.1. Para testar uma tela com contas temporárias, use as funções de `tests/rls/banco.ts`.
+`npm run test:rls` testa as permissões no Supabase de desenvolvimento, com contas e dados fictícios que ele cria e apaga no fim, inclusive as sobras de uma execução interrompida. Leva cerca de 70 segundos, usa a CLI já conectada e não roda no Actions. Rode-o quando mudar tabela, política ou função do banco; tabela nova precisa entrar na lista do teste. Se houver um evento ativo, ele o desativa durante o teste e o reativa no fim, ou na execução seguinte, se for interrompido; com um turno aberto, não roda. Para testar uma tela com contas temporárias, use as funções de `tests/rls/banco.ts`.
 
 `npm run admin:criar` cria o primeiro admin e pede a senha no terminal; quem roda é o usuário. O e-mail interno de cada conta é `<usuario>@poe-na-conta.internal`.
 
