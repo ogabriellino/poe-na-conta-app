@@ -332,7 +332,7 @@ Fontes: [Netlify, créditos](https://docs.netlify.com/manage/accounts-and-billin
 - [ ] Planilha de participantes
 - [ ] Chave Pix, nome do recebedor, cidade e banco (configurar no app, não guardar no repositório)
 - [x] Cores e logo do app: paleta Reconectados e logo aprovadas (30/12/2026)
-- [ ] Arquivos originais dos logotipos JA e MRNT, em SVG, PDF ou PNG grande
+- [x] Arquivos originais dos logotipos JA e MRNT, em PNG grande (31/12/2026)
 - [x] Contas na Netlify, no Supabase e no Resend (31/12/2026)
 - [x] Informar se a conta da Netlify já tem outros sites: não tem (31/12/2026)
 - [x] Revisar as propostas da especificação (30/12/2026)

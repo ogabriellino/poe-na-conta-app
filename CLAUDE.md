@@ -2,27 +2,62 @@
 
 App web para celular que controla as vendas da lanchonete temporária de um retiro de jovens da igreja: vendas em dinheiro, Pix ou na conta, caixa por turno e cobrança dos devedores pelo WhatsApp.
 
-Leia [spec.md](spec.md) antes de planejar ou programar. Ele é a fonte das regras; este arquivo traz só o contexto. Se uma decisão mudar, atualize o `spec.md`.
+Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planejar ou programar. O `spec.md` é a fonte das regras, o `plano.md` traz as tarefas de cada etapa, e este arquivo, o contexto. Se uma decisão mudar, atualize o `spec.md`; ao terminar uma tarefa, marque-a no `plano.md`.
 
 ## Situação atual (31/12/2026)
 
-- A entrevista de requisitos terminou, e as propostas foram revisadas e aprovadas. As decisões estão no `spec.md`.
-- Há protótipos clicáveis do vendedor e do admin e a logo no quadro de Design (veja "Design e protótipos").
-- **Paleta definitiva: Reconectados**, escolhida pelo usuário em 30/12/2026.
-- **Plano de implementação aprovado** em 30/12/2026: 8 etapas (0 a 7), na ordem da seção 8 do spec, com um branch e um PR por etapa.
-- **Etapa 0 concluída** em 31/12/2026, no branch `etapa-0-preparacao` (PR 1). Próxima: Etapa 1, em um branch novo, depois do merge. Feitas: 0.1 (spec), 0.2 (projeto Next.js e ferramentas), 0.3 (GitHub Actions, verificado no PR 1) e 0.4 (Supabase de desenvolvimento).
-- 0.5 concluída: cada PR gera uma prévia em `https://deploy-preview-<PR>--poe-na-conta-app-dev.netlify.app`, com leitura do banco e `proxy.ts` funcionando. As variáveis públicas do Supabase valem só para prévias.
-- As prévias são privadas: pedem login da Netlify. Na Etapa 7, o site de produção precisa ser tornado público, ou os vendedores não entram.
-- O servidor da Netlify fica em `us-east-2`. A leitura do banco de desenvolvimento (`us-east-1`) levou 46 ms na mediana de 20 aberturas. Crie o banco de produção em `us-east-2`, ou em `us-east-1` se não houver; um banco em São Paulo ficaria longe do servidor.
-- O adaptador `@netlify/plugin-nextjs` está declarado no `netlify.toml`, com versão fixa. Sem ele, todas as páginas dão 404. No Windows, `netlify deploy` falha ao empacotar o `proxy.ts`: use as prévias do PR.
-- O `netlify.toml` cancela as publicações em produção até a Etapa 7. A página `/diagnostico`, o `src/proxy.ts` atual e a função `diagnostico` do banco são provisórios e saem na Etapa 1.
-- 0.6: o Resend entregou um e-mail com planilha anexa em 31/12/2026, com o remetente `onboarding@resend.dev`, sem domínio próprio. O usuário confirmou que recebeu e abriu a planilha.
-- O banco de desenvolvimento é o projeto `poe-na-conta-app-dev`, na região `us-east-1`. Só tem a extensão `unaccent`. O cadastro público ainda está ligado e deve ser desligado na Etapa 1.
-- As telas do app ainda não existem: a página inicial é provisória. Paleta, fontes e logo entram na Etapa 1.
+- **Etapa 0 concluída** e no `master` (PR 1).
+- **Etapa 1 com o código pronto** (banco, login e permissões), no branch `etapa-1-banco-e-login`, PR 2. Tarefas 1.0 a 1.7 concluídas e verificações do PR verdes. Falta o merge.
+- O login funciona, e o primeiro admin já existe no banco de desenvolvimento. O visual definitivo está aplicado, mas, fora a de usuários, as telas de vendedor e admin ainda dizem "Em construção".
+- **Visual no código:** as cores ficam em `src/app/tema.css`, com nome pelo papel, e as cores padrão do Tailwind estão desligadas; um teste acusa cor solta e contraste baixo. Os componentes base estão em `src/components/ui/`: use-os antes de criar outros. O `CampoDinheiro` trabalha em centavos.
+- **Bordas do celular:** cada tela leva sua cor até a barra de status e a de gestos, com três peças: `themeColor` da área, `FaixaTopo` e o fundo do `body` em `globals.css`. Uma tela com outra cor nas bordas, como a de venda finalizada, precisa das três.
+- **Medidas**, num meio-termo escolhido pelo usuário (mais folga ficou grande no Safari; menos, espremido no Chrome do iPhone): texto em 15,5 px, apoio em 14,5 px, títulos de tela em 23 px, cabeçalho e barra de abas com folga mínima de 10 px nas bordas do celular. Campos de digitação ficam em 16 px ou mais, senão o iPhone amplia a tela; áreas de toque, em 44 px ou mais.
+- **Acesso às telas:** o `src/proxy.ts` renova a sessão e manda quem não tem login para `/entrar`. O papel é conferido em cada página, com `exigirUsuario` ou `exigirAdmin`, porque o layout não roda de novo ao trocar de tela; um teste unitário acusa a página que esquecer. O admin também usa a área do vendedor.
+- **Bloqueio de login:** muitos logins seguidos da mesma rede, inclusive os dos testes, fazem o Supabase recusar todos por alguns minutos (erro 429). Se o `test:rls` ou o `test:e2e` falhar no login, espere antes de repetir. O `src/lib/supabase/buscar.ts` preserva esse erro, para a tela pedir que a pessoa espere.
+- **Usuários:** a tela `/admin/usuarios`, aberta pelo perfil do admin, cria, desativa e redefine senha só de vendedores; o admin vem do script. Ela usa a chave secreta (`src/lib/supabase/admin.ts`), que ignora o RLS. Toda ação de servidor começa com `await exigirAdmin()` ou `await exigirUsuario()`; um teste unitário acusa a que esquecer. Ainda não há como trocar a senha do admin; um comando de terminal foi oferecido ao usuário.
+- As 18 tabelas existem, com RLS só de leitura: ninguém grava direto. Cada gravação virá por uma função do banco.
+
+**Para retomar, nesta ordem:**
+
+1. Confira se o PR 2 já teve merge e se há mudanças sem commit ou commits por enviar (`git fetch` e depois `git status -sb`). O ajuste das medidas e o do bloqueio de login já foram enviados e estão na prévia.
+2. As faixas brancas sumiram no Safari do iPhone 13, segundo o usuário. Pergunte se também sumiram no Galaxy S24 Plus e se as medidas novas ficaram boas nos aparelhos, no Safari e no Chrome. Se o branco embaixo incomodar no Galaxy, a opção oferecida foi deixar a barra de abas marrom.
+3. Com a autorização dele, faça o merge do PR 2.
+4. Crie o branch da Etapa 2 a partir do `master` atualizado e comece pela tarefa 2.1 do `plano.md`.
+
+**Pendente do usuário:**
+
+- Testar a prévia do PR 2 nos dois celulares e autorizar o merge.
+- Etapa 3, até 15/01: chave Pix, recebedor, cidade e banco, digitados no app.
+- Etapa 7, até 22/01: cardápio com preços e planilha de participantes.
+
+## Serviços
+
+- **GitHub:** repositório privado `ogabriellino/poe-na-conta-app`. O Actions roda lint, formatação, tipos, testes unitários e build nos PRs e no `master`; enviar um branch sem PR não roda nada. O `gh` não está instalado: abra e edite PRs pelo navegador do app, onde o usuário já está conectado, e confira as verificações por lá. O build do Actions roda sem as variáveis do Supabase: para repetir isso aqui, deixe-as vazias no comando. Leia os cookies antes das variáveis, como em `servidor.ts`.
+- **Supabase:** só existe o de desenvolvimento, `poe-na-conta-app-dev`, em `us-east-1`, já ligado à CLI. Migração aplicada não se edita: cria-se outra. Tabelas novas não ganham permissão na API: além da política de RLS, precisam de `GRANT` explícito, inclusive para a chave secreta, que hoje só acessa `perfis`. As funções de apoio do RLS ficam no esquema `privado`, fora da API. O cadastro público está desligado; repita isso no banco de produção. Não rode `supabase config push` com o `config.jsonc` do projeto sem ver o `config diff`: ele difere do Supabase em outros pontos.
+- **Netlify:** site `poe-na-conta-app-dev`, plano gratuito, ligado ao GitHub. Tinha 285 créditos em 31/12/2026; o ciclo vai até 28/01/2027.
+  - Cada PR gera uma prévia em `https://deploy-preview-<PR>--poe-na-conta-app-dev.netlify.app`. Ela é privada e pede login da Netlify. Tem só as duas variáveis públicas do Supabase; sem a chave secreta, criar, desativar e redefinir senha dão erro nela. Pergunte antes de colocar a chave.
+  - O `netlify.toml` cancela as publicações em produção até a Etapa 7. O merge do PR 1 confirmou que a trava funciona e não gasta créditos.
+  - O adaptador `@netlify/plugin-nextjs` precisa continuar declarado no `netlify.toml`: sem ele, todas as páginas dão 404.
+  - `netlify deploy` falha no Windows ao empacotar o `proxy.ts`. Use as prévias do PR.
+  - O login da CLI da Netlify só vale no painel Terminal do app, não nos comandos que o Claude roda por fora dele.
+  - Na Etapa 7, o site precisa ser tornado público, ou os vendedores não entram.
+- **Região:** o servidor da Netlify fica em `us-east-2`. A leitura do banco levou 46 ms na mediana. Crie o banco de produção em `us-east-2`, não em São Paulo.
+- **Resend:** entregou um e-mail com planilha anexa, com o remetente `onboarding@resend.dev`. Sem domínio próprio, só envia ao e-mail do dono da conta.
+- **Chaves:** ficam no `.env.local`, já preenchido e fora do Git. O modelo é o `.env.example`. Não mostre os valores.
+
+## Como trabalhar
+
+- Um branch e um PR por etapa, com commits pequenos em português.
+- O usuário avança um passo por vez. Faça o que foi pedido, mostre o resultado e pare.
+- Peça autorização antes de enviar commits, fazer merge, gastar créditos ou mandar e-mails.
 
 ## Comandos
 
 `npm run dev`, `npm run lint`, `npm run format`, `npm run typecheck`, `npm test`, `npm run build` e `npm run test:e2e` (testa a versão compilada, então rode o build antes).
+
+`npm run test:rls` testa as permissões no Supabase de desenvolvimento, com contas e dados fictícios que ele cria e apaga no fim, inclusive as sobras de uma execução interrompida. Leva cerca de 40 segundos, usa a CLI já conectada e não roda no Actions. Rode-o quando mudar tabela, política ou função do banco; tabela nova precisa entrar na lista do teste. Ele não roda se já houver um evento ativo: resolva isso na tarefa 2.1. Para testar uma tela com contas temporárias, use as funções de `tests/rls/banco.ts`.
+
+`npm run admin:criar` cria o primeiro admin e pede a senha no terminal; quem roda é o usuário. O e-mail interno de cada conta é `<usuario>@poe-na-conta.internal`.
 
 Banco: `npm run db:push` aplica as migrações no projeto ligado e `npm run db:tipos` gera `src/lib/supabase/tipos.ts`; não edite esse arquivo à mão. Antes de aplicar, rode `npm run db:push -- --dry-run` e confira se o destino é `poe-na-conta-app-dev`: a CLI o rotula como "production", embora seja o de desenvolvimento. Os dois comandos precisam de `--remote`, já incluído; sem ele, a CLI procura um banco local no Docker.
 
@@ -69,7 +104,7 @@ Quadro de Design, privado do usuário: https://claude.ai/artifact/CAPNzuMrTYtybD
 - A pedido do usuário: fundo do login em creme (`#FFF6D9`) com bolinhas amarelas (`#FFCE00`); venda finalizada em amarelo com bolinhas em amarelo-escuro (`#E0A100`); selo "Turno 1 aberto" em amarelo-claro (`#FFF0B8`) com texto café. Não use azul nesses elementos.
 - Vermelho e verde indicam estados; não os use como decoração. Não use texto amarelo sobre fundo claro.
 - As cores do Reconectados são deste retiro, e o app atende vários eventos. Deixe as cores em variáveis, fáceis de trocar.
-- Os logotipos JA e MRNT aparecem em creme no rodapé do login do Reconectados, a pedido do usuário. Foram extraídos do `Avatar2.png`, em baixa resolução: para o app, use os originais. `JA.png` e `Maranata.png` já estão em `design-references/`, mas confirme com o usuário, pois o segundo traz "MARANATA" e o protótipo usa "MRNT". A marca "Reconectados" não foi usada; pergunte antes de incluí-la.
+- Os logotipos JA e MRNT aparecem em creme no rodapé do login do Reconectados, a pedido do usuário. Vêm dos originais `JA.png` e `mrnt.png`, de `design-references/`; em `public/marca/` ficam só as silhuetas, pintadas com a cor do tema. `Maranata.png` não é usado. A marca "Reconectados" não foi usada; pergunte antes de incluí-la.
 
 **Limites dos protótipos:**
 

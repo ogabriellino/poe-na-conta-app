@@ -1,0 +1,49 @@
+/*
+ * Cores do app, com nome pelo papel. Para outro retiro, troque só aqui e em
+ * src/lib/cores.ts (barra do navegador e ícone instalado).
+ * Vermelho e verde são só para estados, nunca decoração.
+ */
+:root {
+  /* Cabeçalhos, logo e texto sobre amarelo */
+  --cor-marca: #3d2f2e;
+  --cor-sobre-marca: #ffffff;
+  --cor-sobre-marca-suave: #e6e0df;
+
+  /* Botão principal e aba atual */
+  --cor-principal: #ffce00;
+  --cor-sobre-principal: var(--cor-marca);
+
+  /* Filtros e opções selecionados */
+  --cor-selecao: #005bbf;
+  --cor-sobre-selecao: #ffffff;
+
+  /* Botão secundário */
+  --cor-secundaria: #e3edf9;
+  --cor-sobre-secundaria: #00479a;
+
+  --cor-fundo: #f5f5f4;
+  --cor-superficie: #ffffff;
+  --cor-texto: #2b2020;
+  --cor-texto-suave: #655857;
+  --cor-borda: #e2dfde;
+  --cor-borda-campo: #8c807e;
+
+  /* Login, venda finalizada e selo do turno aberto */
+  --cor-entrada: #fff6d9;
+  --cor-entrada-bolinhas: #ffce00;
+  --cor-finalizada: #ffce00;
+  --cor-finalizada-bolinhas: #e0a100;
+  --cor-selo: #fff0b8;
+  --cor-sobre-selo: var(--cor-marca);
+
+  /* Estados */
+  --cor-divida: #c42b47;
+  --cor-divida-fundo: #fbe3e7;
+  --cor-recebido: #1b7048;
+  --cor-recebido-fundo: #e0f1e7;
+  --cor-erro: #a31f39;
+
+  --cor-aviso: var(--cor-texto);
+  --cor-sobre-aviso: #ffffff;
+  --cor-foco: var(--cor-selecao);
+}
