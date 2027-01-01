@@ -100,6 +100,11 @@ A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`
 ## Etapa 2: Eventos, cardápio e participantes
 
 - [ ] 2.1 Eventos: criar, ativar, marcar como teste, copiar cardápio; faixa visível no evento de teste. Ajustar o `test:rls`, que hoje não roda com um evento ativo.
+  - **Já existe no banco:** a tabela `eventos` (nome, início, fim, teste, ativo, modelo da mensagem) e o índice que permite um só evento ativo. O admin lê todos; o vendedor, só o ativo, por `privado.evento_atual()`. Nenhum evento foi criado ainda.
+  - **Falta:** as funções de gravação, que serão as primeiras do app e o modelo das próximas. Elas ficam no esquema `public`, para a API alcançá-las, com as regras de "Regras que o banco garante". O Postgres libera a execução de função nova para todos: tire de `public` e `anon` e conceda só a `authenticated`.
+  - **Ativar** troca o evento ativo em uma única transação e é recusado se houver turno aberto.
+  - **Copiar cardápio** leva categorias e produtos para o evento novo, com ids novos. Confirmar com o usuário se os arquivados ficam de fora e se os esgotados voltam como disponíveis.
+  - **Tela:** o protótipo não a tem. Siga o modelo da de usuários (`src/features/usuarios/`), com entrada pelo perfil do admin. A faixa do evento de teste aparece nas duas áreas.
 - [ ] 2.2 Cardápio: categorias com ícone e ordem; produtos com preço, esgotado e arquivado.
 - [ ] 2.3 Participantes, famílias e comandas: cadastro, edição, definir responsável e trocar comanda.
 - [ ] 2.4 Cadastro na hora pelo vendedor, com sugestão de nomes parecidos (sem diferenciar acentos).

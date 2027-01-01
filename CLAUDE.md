@@ -4,11 +4,11 @@ App web para celular que controla as vendas da lanchonete temporária de um reti
 
 Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planejar ou programar. O `spec.md` é a fonte das regras, o `plano.md` traz as tarefas de cada etapa, e este arquivo, o contexto. Se uma decisão mudar, atualize o `spec.md`; ao terminar uma tarefa, marque-a no `plano.md`.
 
-## Situação atual (31/12/2026)
+## Situação atual (01/01/2027)
 
 - **Etapa 0 concluída** e no `master` (PR 1).
 - **Etapa 1 concluída** (banco, login e permissões) e no `master` (PR 2).
-- **Etapa 2 ainda não começou.** O branch dela, `etapa-2-eventos-cardapio-participantes`, já existe, por enquanto só no computador do usuário.
+- **Etapa 2 ainda não começou.** O branch dela, `etapa-2-eventos-cardapio-participantes`, já existe, só no computador do usuário e apenas com commits de documentos.
 - O login funciona, e o primeiro admin já existe no banco de desenvolvimento. O visual definitivo está aplicado, mas, fora a de usuários, as telas de vendedor e admin ainda dizem "Em construção".
 - **Visual no código:** as cores ficam em `src/app/tema.css`, com nome pelo papel, e as cores padrão do Tailwind estão desligadas; um teste acusa cor solta e contraste baixo. Os componentes base estão em `src/components/ui/`: use-os antes de criar outros. O `CampoDinheiro` trabalha em centavos.
 - **Bordas do celular:** cada tela leva sua cor até a barra de status e a de gestos, com três peças: `themeColor` da área, `FaixaTopo` e o fundo do `body` em `globals.css`. Uma tela com outra cor nas bordas, como a de venda finalizada, precisa das três.
@@ -20,8 +20,8 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 
 **Para retomar, nesta ordem:**
 
-1. Confira o branch e se há mudanças sem commit ou commits por enviar (`git fetch` e depois `git status -sb`).
-2. Comece pela tarefa 2.1 do `plano.md`. O PR da Etapa 2 só se abre com a autorização do usuário.
+1. Confira se está no branch da Etapa 2 e se há mudanças sem commit (`git fetch` e depois `git status -sb`). O branch ainda não tem par no GitHub, então é normal não aparecer nada sobre commits por enviar.
+2. Faça a tarefa 2.1 do `plano.md`, que traz notas do que já existe no banco. Enviar o branch e abrir o PR da Etapa 2 dependem da autorização do usuário.
 3. O usuário autorizou o merge do PR 2 sem comentar o teste das medidas novas nem do Galaxy S24 Plus. Se ele relatar algo, ajuste na Etapa 2. Para o branco embaixo no Galaxy, a opção oferecida foi deixar a barra de abas marrom.
 
 **Pendente do usuário:**
