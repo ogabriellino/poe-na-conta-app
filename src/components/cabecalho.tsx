@@ -1,25 +1,13 @@
 import { ArrowLeft, CircleUserRound } from "lucide-react";
 import Link from "next/link";
-import { obterEventoAtivo } from "@/features/eventos/queries";
-
-/** Espaço do cabeçalho enquanto a tela carrega ou quando ela falha. */
-export function CabecalhoVazio() {
-  return (
-    <div
-      aria-hidden
-      className="bg-marca pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5"
-    >
-      <div className="h-11" />
-    </div>
-  );
-}
+import { obterEventoAtivo, type Evento } from "@/features/eventos/queries";
 
 /**
  * O aviso do evento de teste fica aqui, e não no layout, para ser conferido a
  * cada troca de tela: o layout não roda de novo.
  */
-async function AvisoTeste() {
-  const evento = await obterEventoAtivo();
+async function AvisoTeste({ daTela }: { daTela?: Evento | null }) {
+  const evento = daTela ?? (await obterEventoAtivo());
   if (!evento?.teste) return null;
   return (
     <p className="rounded-full bg-selo px-4 py-1.5 text-center text-[14.5px] font-bold text-sobre-selo">
@@ -30,17 +18,17 @@ async function AvisoTeste() {
 
 export function Cabecalho({
   titulo,
-  apoio,
+  evento,
   voltar,
 }: {
   titulo: string;
-  /** Linha menor, como o nome do evento. */
-  apoio?: string;
+  /** Nas telas do admin que são de um evento, que pode não ser o ativo. */
+  evento?: Evento | null;
   /** Endereço da tela anterior. */
   voltar?: string;
 }) {
   return (
-    <header className="sticky top-0 z-10 grid gap-2 bg-marca px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 text-sobre-marca">
+    <header className="sticky top-0 z-10 grid grid-cols-1 gap-2 bg-marca px-4 pt-[max(0.625rem,env(safe-area-inset-top))] pb-2.5 text-sobre-marca">
       <div className="flex items-center justify-between gap-3">
         {voltar && (
           <Link
@@ -55,9 +43,10 @@ export function Cabecalho({
           <h1 className="font-titulo text-[23px] leading-tight font-bold">
             {titulo}
           </h1>
-          {apoio && (
+          {evento && (
             <p className="truncate text-[14.5px] text-sobre-marca-suave">
-              {apoio}
+              {evento.nome}
+              {!evento.ativo && " (não está ativo)"}
             </p>
           )}
         </div>
@@ -69,7 +58,7 @@ export function Cabecalho({
           <CircleUserRound aria-hidden />
         </Link>
       </div>
-      <AvisoTeste />
+      <AvisoTeste daTela={evento} />
     </header>
   );
 }

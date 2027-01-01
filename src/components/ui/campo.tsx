@@ -13,7 +13,7 @@ export type PropsCampo = Omit<ComponentProps<"input">, "id" | "className"> &
 
 // Abaixo de 16px, o iPhone amplia a tela ao tocar no campo.
 const estiloCampo =
-  "w-full rounded-[14px] border-[1.5px] border-borda-campo bg-superficie px-3.5 text-texto aria-invalid:border-erro";
+  "w-full min-w-0 rounded-[14px] border-[1.5px] border-borda-campo bg-superficie px-3.5 text-texto aria-invalid:border-erro";
 const normal = "h-12.5 text-[16.5px] font-medium";
 
 /** Rótulo, ajuda e erro, ligados ao campo para o leitor de tela. */
@@ -35,7 +35,7 @@ function Moldura({
     .join(" ");
 
   return (
-    <div className="grid gap-1.5">
+    <div className="grid min-w-0 grid-cols-1 gap-1.5">
       <label htmlFor={id} className="text-[14.5px] font-semibold">
         {rotulo}
       </label>

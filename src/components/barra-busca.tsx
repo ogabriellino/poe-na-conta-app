@@ -5,11 +5,14 @@ import { Plus, Search } from "lucide-react";
 /** Continua a cor do cabeçalho, com a busca e o botão de cadastrar. */
 export function BarraBusca({
   rotulo,
+  dica,
   busca,
   aoBuscar,
   aoCadastrar,
 }: {
   rotulo: string;
+  /** Texto curto dentro do campo, se o rótulo não couber. */
+  dica?: string;
   busca: string;
   aoBuscar: (texto: string) => void;
   aoCadastrar: () => void;
@@ -25,7 +28,7 @@ export function BarraBusca({
         <input
           type="search"
           aria-label={rotulo}
-          placeholder={rotulo}
+          placeholder={dica ?? rotulo}
           value={busca}
           onChange={(evento) => aoBuscar(evento.target.value)}
           autoComplete="off"

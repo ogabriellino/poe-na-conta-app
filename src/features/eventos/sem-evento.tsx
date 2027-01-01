@@ -13,11 +13,3 @@ export function SemEvento() {
     </main>
   );
 }
-
-/** Linha de apoio do cabeçalho: diz qual evento está na tela. */
-export function apoioDoEvento(
-  evento: { nome: string; ativo: boolean } | null,
-): string | undefined {
-  if (!evento) return undefined;
-  return evento.ativo ? evento.nome : `${evento.nome} (não está ativo)`;
-}
