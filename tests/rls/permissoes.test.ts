@@ -8,6 +8,7 @@ import {
   semear,
   servico,
   sql,
+  suspenderEventoAtivo,
   type Conta,
 } from "./banco";
 
@@ -50,14 +51,7 @@ const ordenar = (valores: unknown[]) => valores.map(String).sort();
 
 beforeAll(async () => {
   limpar();
-  const [{ ativos }] = sql(
-    "select count(*)::int as ativos from public.eventos where ativo",
-  );
-  if (ativos !== 0) {
-    throw new Error(
-      "Há um evento ativo no banco de desenvolvimento, e só pode haver um. Desative-o antes de rodar este teste.",
-    );
-  }
+  suspenderEventoAtivo();
 
   const [vendedor, outro, admin, desativado] = await Promise.all([
     criarConta("vendedor"),
