@@ -20,6 +20,7 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 - **Funções de gravação:** siga o modelo de `20270101120000_funcoes_eventos.sql`. Elas começam com `privado.exigir_admin()` ou `privado.exigir_usuario()`, recusam por regra com `privado.recusar(mensagem, campo)` e têm a execução tirada de `public` e `anon`. Na ação, `resultadoDoBanco` leva a mensagem ao formulário. Função nova entra na lista de `tests/rls/funcoes.test.ts`, que acusa a que faltar.
 - **Id vindo da tela:** o formulário cria o id com `novoId()`, e repetir o envio não grava duas vezes. Os campos são controlados, para um erro não apagar o que foi digitado.
 - **Evento nas telas do admin:** Produtos e Participantes mostram o evento ativo ou o do endereço (`?evento=`), aberto pela tela Eventos, no perfil. O aviso de evento de teste fica no `Cabecalho`, que só pode ser usado em Server Components; nos `error.tsx` e `loading.tsx`, use o `CabecalhoVazio`.
+- **Teste no celular pela rede:** com o `npm run dev`, abra o endereço "Network" do terminal. O `allowedDevOrigins` libera `192.168.*.*`; em outra rede, a tela abre, mas os botões não respondem. Os campos de data foram corrigidos para o iPhone em `globals.css`, e o usuário confirmou no aparelho em 01/01/2027.
 - **Ícones das categorias:** a chave de `src/features/cardapio/icones.tsx` é gravada no banco. Não a renomeie.
 
 **Para retomar, nesta ordem:**
