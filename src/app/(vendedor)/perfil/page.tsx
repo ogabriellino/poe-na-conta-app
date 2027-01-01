@@ -25,6 +25,9 @@ export default async function Perfil() {
             <Link href="/admin" className={estiloBotao("secundario")}>
               Ir para a área do admin
             </Link>
+            <Link href="/admin/eventos" className={estiloBotao("secundario")}>
+              Eventos
+            </Link>
             <Link href="/admin/usuarios" className={estiloBotao("secundario")}>
               Usuários
             </Link>
