@@ -11,7 +11,7 @@ export default async function Usuarios() {
 
   return (
     <>
-      <Cabecalho titulo="Usuários" />
+      <Cabecalho titulo="Usuários" voltar="/perfil" />
       <ListaUsuarios usuarios={await listarUsuarios()} />
     </>
   );

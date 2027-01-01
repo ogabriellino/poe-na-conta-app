@@ -913,7 +913,75 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      arquivar_produto: {
+        Args: { p_arquivar: boolean; p_id: string }
+        Returns: undefined
+      }
+      ativar_evento: { Args: { p_id: string }; Returns: undefined }
+      cadastrar_participante: {
+        Args: {
+          p_id: string
+          p_igreja: string
+          p_nome: string
+          p_whatsapp?: string
+        }
+        Returns: undefined
+      }
+      importar_participantes: {
+        Args: { p_evento_id: string; p_linhas: Json }
+        Returns: undefined
+      }
+      mudar_disponibilidade: {
+        Args: { p_disponivel: boolean; p_id: string }
+        Returns: undefined
+      }
+      ordenar_categorias: {
+        Args: { p_evento_id: string; p_ids: string[] }
+        Returns: undefined
+      }
+      salvar_categoria: {
+        Args: {
+          p_evento_id: string
+          p_icone: string
+          p_id: string
+          p_nome: string
+        }
+        Returns: undefined
+      }
+      salvar_evento: {
+        Args: {
+          p_copiar_de?: string
+          p_fim: string
+          p_id: string
+          p_inicio: string
+          p_nome: string
+          p_teste: boolean
+        }
+        Returns: undefined
+      }
+      salvar_participante: {
+        Args: {
+          p_comanda: string
+          p_evento_id: string
+          p_familia?: string
+          p_id: string
+          p_igreja: string
+          p_nome: string
+          p_whatsapp?: string
+        }
+        Returns: undefined
+      }
+      salvar_produto: {
+        Args: {
+          p_categoria_id: string
+          p_disponivel: boolean
+          p_evento_id: string
+          p_id: string
+          p_nome: string
+          p_preco_centavos: number
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       forma_pagamento: "dinheiro" | "pix" | "conta"

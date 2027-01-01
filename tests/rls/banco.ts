@@ -1,6 +1,13 @@
 import { execFileSync } from "node:child_process";
 import { randomBytes, randomUUID } from "node:crypto";
-import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
@@ -115,6 +122,38 @@ export function limpar() {
         and not exists (select 1 from public.perfis p where p.id = u.id);
     commit;
   `);
+  devolverEventoAtivo();
+}
+
+// Fica em arquivo para a próxima execução devolver o evento se esta for
+// interrompida.
+const suspenso = "node_modules/.cache/evento-suspenso-rls";
+
+/**
+ * Só pode haver um evento ativo, e o teste precisa do dele. O que estiver em
+ * uso é desativado durante o teste, e `limpar` o ativa de novo.
+ */
+export function suspenderEventoAtivo() {
+  const [evento] = sql(`
+    select e.id, exists (
+      select 1 from public.turnos t where t.evento_id = e.id and t.fechado_em is null
+    ) as com_turno
+    from public.eventos e where e.ativo`);
+  if (!evento) return;
+  if (evento.com_turno) {
+    throw new Error("Há um turno aberto no evento ativo. Feche-o antes.");
+  }
+  mkdirSync("node_modules/.cache", { recursive: true });
+  writeFileSync(suspenso, String(evento.id));
+  sql(`update public.eventos set ativo = false where id = '${evento.id}'`);
+}
+
+function devolverEventoAtivo() {
+  if (!existsSync(suspenso)) return;
+  const id = readFileSync(suspenso, "utf8");
+  sql(`update public.eventos set ativo = true
+    where id = '${id}' and not exists (select 1 from public.eventos where ativo)`);
+  rmSync(suspenso);
 }
 
 /** Um evento ativo e outro encerrado, com movimento de dois vendedores. */

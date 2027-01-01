@@ -1,36 +1,14 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
-import { useActionState, useState } from "react";
-import { useAviso } from "@/components/ui/aviso";
+import { useState } from "react";
 import { Botao } from "@/components/ui/botao";
 import { Campo } from "@/components/ui/campo";
 import { Gaveta } from "@/components/ui/dialogo";
 import { MensagemErro } from "@/components/ui/mensagem-erro";
-import {
-  criarVendedor,
-  mudarAcesso,
-  redefinirSenha,
-  type EstadoUsuario,
-} from "./actions";
+import { useAcao } from "@/components/ui/use-acao";
+import { criarVendedor, mudarAcesso, redefinirSenha } from "./actions";
 import type { Usuario } from "./queries";
-
-/** Quando a ação dá certo, avisa e fecha a gaveta. */
-function useAcao(
-  acao: typeof criarVendedor,
-  aviso: string,
-  aoConcluir: () => void,
-) {
-  const avisar = useAviso();
-  return useActionState<EstadoUsuario, FormData>(async (anterior, dados) => {
-    const estado = await acao(anterior, dados);
-    if (estado.feito) {
-      avisar(aviso);
-      aoConcluir();
-    }
-    return estado;
-  }, {});
-}
 
 export function ListaUsuarios({ usuarios }: { usuarios: Usuario[] }) {
   const [criando, setCriando] = useState(false);

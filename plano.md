@@ -90,23 +90,29 @@ A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`
 
 **Pronto quando:** um vendedor, acessando o banco direto com a própria conta, não lê telefones nem grava em tabelas financeiras. Atendido: `npm run test:rls`.
 
-**Código concluído em 31/12/2026, no PR 2.** Faltam:
+**Concluída em 31/12/2026, no PR 2.** Conferência final:
 
 - [x] Cores nas bordas da tela conferidas pelo usuário no Safari do iPhone 13.
 - [x] Enviar ao PR 2 o ajuste de fontes e folgas e a mensagem de login bloqueado.
-- [ ] Teste do usuário na prévia: fontes e folgas no iPhone 13 (Safari e Chrome); tudo, inclusive as cores nas bordas, no Galaxy S24 Plus.
-- [ ] Merge do PR 2, com a autorização do usuário.
+- [ ] Retorno do usuário sobre o teste nos celulares (não impede a Etapa 2): fontes e folgas no iPhone 13 (Safari e Chrome); tudo, inclusive as cores nas bordas, no Galaxy S24 Plus.
+- [x] Merge do PR 2, com a autorização do usuário.
 
 ## Etapa 2: Eventos, cardápio e participantes
 
-- [ ] 2.1 Eventos: criar, ativar, marcar como teste, copiar cardápio; faixa visível no evento de teste. Ajustar o `test:rls`, que hoje não roda com um evento ativo.
-- [ ] 2.2 Cardápio: categorias com ícone e ordem; produtos com preço, esgotado e arquivado.
-- [ ] 2.3 Participantes, famílias e comandas: cadastro, edição, definir responsável e trocar comanda.
-- [ ] 2.4 Cadastro na hora pelo vendedor, com sugestão de nomes parecidos (sem diferenciar acentos).
-- [ ] 2.5 Importação por colagem: nome, igreja, família, WhatsApp, responsável e comanda; prévia com erros, duplicados e sem WhatsApp; gravação tudo ou nada.
-- [ ] 2.6 Normalização de telefone (55 + DDD + número), com testes.
+- [x] 2.1 Eventos: criar, ativar, marcar como teste, copiar cardápio; faixa visível no evento de teste. O `test:rls` passou a rodar também com um evento ativo.
+- [x] 2.2 Cardápio: categorias com ícone e ordem; produtos com preço, esgotado e arquivado.
+- [x] 2.3 Participantes, famílias e comandas: cadastro, edição, definir responsável e trocar comanda.
+- [x] 2.4 Cadastro na hora pelo vendedor, com sugestão de nomes parecidos (sem diferenciar acentos).
+- [x] 2.5 Importação por colagem: nome, igreja, família, WhatsApp, responsável e comanda; prévia com erros, duplicados e sem WhatsApp; gravação tudo ou nada.
+- [x] 2.6 Normalização de telefone (55 + DDD + número), com testes.
 
-**Pronto quando:** 100 participantes fictícios são importados com famílias e comandas corretas.
+**Pronto quando:** 100 participantes fictícios são importados com famílias e comandas corretas. Atendido: `tests/rls/funcoes.test.ts`.
+
+**Implementada em 01/01/2027**, só no computador do usuário. Falta:
+
+- [ ] Enviar o branch e abrir o PR 3, com a autorização do usuário.
+- [ ] Teste do usuário no celular: eventos, produtos, participantes, importação e cadastro na hora.
+- [ ] Merge do PR, com a autorização do usuário.
 
 ## Etapa 3: Turnos, vendas e Pix
 

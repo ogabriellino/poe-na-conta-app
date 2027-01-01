@@ -64,7 +64,9 @@ O vendedor digita o telefone ao cadastrar alguém, ou a chave Pix e o WhatsApp d
 ### 3.1 Eventos
 
 - Cada evento tem participantes, cardápio, turnos, vendas e dívidas próprios.
-- Ao criar um evento, o admin pode copiar o cardápio de outro.
+- Ao criar um evento, o admin pode copiar o cardápio de outro. Os produtos arquivados vão junto, ainda arquivados, e os esgotados voltam como disponíveis.
+- O admin pode preparar o cardápio e os participantes de um evento que não está ativo.
+- O evento ativo não é trocado com um turno aberto. Depois do primeiro turno, não dá mais para mudar se o evento é de teste.
 - Existe um evento de teste para treinar os vendedores, sem misturar números com o real.
 - Só um evento fica ativo por vez, e os vendedores trabalham sempre nele. A tela avisa claramente quando é o evento de teste.
 
@@ -156,9 +158,13 @@ saldo devedor = compras não canceladas - pagamentos + devoluções
 ### 3.8 Participantes
 
 - Campos: nome, igreja, id da família, WhatsApp. Todos os campos são obrigatórios, exceto Whatsapp.
-- Quem não tem família no retiro recebe um id de família próprio, gerado pelo app.
+- Quem não tem família no retiro recebe um id de família próprio, gerado pelo app (`AUTO-001`).
+- O responsável é da mesma família. Ao trocar de responsável, o novo assume a comanda, inclusive o que a família já deve. Ele só sai dela depois de haver outro, se mais alguém a usar.
 - O responsável precisa estar cadastrado como participante, mesmo que não vá ao retiro.
-- **Importação:** o admin cola linhas de uma planilha. Antes de salvar, o app mostra erros, possíveis duplicados e quem está sem WhatsApp.
+- **Importação:** o admin cola linhas de uma planilha. Antes de salvar, o app mostra erros, possíveis duplicados e quem está sem WhatsApp. Com algum erro, nada é importado; os duplicados ficam de fora.
+  - Colunas, nesta ordem: nome, igreja, id da família, WhatsApp, responsável e comanda.
+  - Responsável: "sim" em quem paga pela família, ou o nome dessa pessoa em cada linha.
+  - Comanda: "individual" ou "família". Vazia, a pessoa entra na do responsável da família, se houver; senão, fica com a individual.
 - Cadastro na hora: o app sugere nomes parecidos, para evitar duplicatas. A pessoa começa com comanda individual, e só o admin pode colocá-la na de outra.
 - Telefones são guardados no formato internacional, só com dígitos (55 + DDD + número).
 
