@@ -7,7 +7,8 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 ## Situação atual (31/12/2026)
 
 - **Etapa 0 concluída** e no `master` (PR 1).
-- **Etapa 1 com o código pronto** (banco, login e permissões), no branch `etapa-1-banco-e-login`, PR 2. Tarefas 1.0 a 1.7 concluídas e verificações do PR verdes. Falta o merge.
+- **Etapa 1 concluída** (banco, login e permissões) e no `master` (PR 2).
+- **Etapa 2 ainda não começou.** O branch dela, `etapa-2-eventos-cardapio-participantes`, já existe, por enquanto só no computador do usuário.
 - O login funciona, e o primeiro admin já existe no banco de desenvolvimento. O visual definitivo está aplicado, mas, fora a de usuários, as telas de vendedor e admin ainda dizem "Em construção".
 - **Visual no código:** as cores ficam em `src/app/tema.css`, com nome pelo papel, e as cores padrão do Tailwind estão desligadas; um teste acusa cor solta e contraste baixo. Os componentes base estão em `src/components/ui/`: use-os antes de criar outros. O `CampoDinheiro` trabalha em centavos.
 - **Bordas do celular:** cada tela leva sua cor até a barra de status e a de gestos, com três peças: `themeColor` da área, `FaixaTopo` e o fundo do `body` em `globals.css`. Uma tela com outra cor nas bordas, como a de venda finalizada, precisa das três.
@@ -19,14 +20,12 @@ Leia [spec.md](spec.md) e a etapa atual do [plano.md](plano.md) antes de planeja
 
 **Para retomar, nesta ordem:**
 
-1. Confira se o PR 2 já teve merge e se há mudanças sem commit ou commits por enviar (`git fetch` e depois `git status -sb`). O ajuste das medidas e o do bloqueio de login já foram enviados e estão na prévia.
-2. As faixas brancas sumiram no Safari do iPhone 13, segundo o usuário. Pergunte se também sumiram no Galaxy S24 Plus e se as medidas novas ficaram boas nos aparelhos, no Safari e no Chrome. Se o branco embaixo incomodar no Galaxy, a opção oferecida foi deixar a barra de abas marrom.
-3. Com a autorização dele, faça o merge do PR 2.
-4. Crie o branch da Etapa 2 a partir do `master` atualizado e comece pela tarefa 2.1 do `plano.md`.
+1. Confira o branch e se há mudanças sem commit ou commits por enviar (`git fetch` e depois `git status -sb`).
+2. Comece pela tarefa 2.1 do `plano.md`. O PR da Etapa 2 só se abre com a autorização do usuário.
+3. O usuário autorizou o merge do PR 2 sem comentar o teste das medidas novas nem do Galaxy S24 Plus. Se ele relatar algo, ajuste na Etapa 2. Para o branco embaixo no Galaxy, a opção oferecida foi deixar a barra de abas marrom.
 
 **Pendente do usuário:**
 
-- Testar a prévia do PR 2 nos dois celulares e autorizar o merge.
 - Etapa 3, até 15/01: chave Pix, recebedor, cidade e banco, digitados no app.
 - Etapa 7, até 22/01: cardápio com preços e planilha de participantes.
 

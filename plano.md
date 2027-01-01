@@ -90,12 +90,12 @@ A fonte é o que está aprovado: **seção 4 do `spec.md`** (logo e paleta), **`
 
 **Pronto quando:** um vendedor, acessando o banco direto com a própria conta, não lê telefones nem grava em tabelas financeiras. Atendido: `npm run test:rls`.
 
-**Código concluído em 31/12/2026, no PR 2.** Faltam:
+**Concluída em 31/12/2026, no PR 2.** Conferência final:
 
 - [x] Cores nas bordas da tela conferidas pelo usuário no Safari do iPhone 13.
 - [x] Enviar ao PR 2 o ajuste de fontes e folgas e a mensagem de login bloqueado.
-- [ ] Teste do usuário na prévia: fontes e folgas no iPhone 13 (Safari e Chrome); tudo, inclusive as cores nas bordas, no Galaxy S24 Plus.
-- [ ] Merge do PR 2, com a autorização do usuário.
+- [ ] Retorno do usuário sobre o teste nos celulares (não impede a Etapa 2): fontes e folgas no iPhone 13 (Safari e Chrome); tudo, inclusive as cores nas bordas, no Galaxy S24 Plus.
+- [x] Merge do PR 2, com a autorização do usuário.
 
 ## Etapa 2: Eventos, cardápio e participantes
 
